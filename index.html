@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Assistenza Scena – Mamma Mia</title>
+<title>Assistenza scena</title>
 <meta name="description" content="Copione regia Mamma Mia con targhe Cambio Scena e Piano Cambi Scena interattivo offline">
 <meta name="theme-color" content="#1d242e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mamma Mia">
+<meta name="apple-mobile-web-app-title" content="Assistenza scena">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
@@ -1651,36 +1651,49 @@ function getPageSrc(idx) { return './' + PAGE_FILES[idx]; }
   btnWings.addEventListener('click', () => setWingsMode(!document.body.classList.contains('wings-mode')));
   try { if (localStorage.getItem('mm_wings') === '1') setWingsMode(true); } catch(_) {}
 
-  // Screen Wake Lock (keeps phone screen awake backstage!)
+  // Screen Wake Lock (keeps phone screen awake backstage & auto-reacquires on app return!)
   let wakeLock = null;
+  let wantWakeLock = false;
   const btnWakeLock = document.getElementById('btnWakeLock');
-  async function toggleWakeLock() {
+  async function requestWakeLock(silent = false) {
     if (!('wakeLock' in navigator)) {
-      showToast('Funzione non supportata da questo browser');
+      if (!silent) showToast('Funzione non supportata da questo browser');
       return;
     }
-    if (wakeLock) {
-      await wakeLock.release();
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+      btnWakeLock.classList.add('active-toggle');
+      btnWakeLock.textContent = '☀️ Schermo attivo ✓';
+      if (!silent) showToast('Schermo tenuto sempre acceso ✓');
+      wakeLock.addEventListener('release', () => {
+        wakeLock = null;
+        if (!wantWakeLock) {
+          btnWakeLock.classList.remove('active-toggle');
+          btnWakeLock.textContent = '☀️ Schermo sempre acceso';
+        }
+      });
+    } catch (e) {
+      if (!silent) showToast('Impossibile attivare schermo sempre acceso');
+    }
+  }
+  async function toggleWakeLock() {
+    if (wantWakeLock) {
+      wantWakeLock = false;
+      if (wakeLock) await wakeLock.release();
       wakeLock = null;
       btnWakeLock.classList.remove('active-toggle');
       btnWakeLock.textContent = '☀️ Schermo sempre acceso';
       showToast('Blocco schermo ripristinato');
     } else {
-      try {
-        wakeLock = await navigator.wakeLock.request('screen');
-        btnWakeLock.classList.add('active-toggle');
-        btnWakeLock.textContent = '☀️ Schermo attivo ✓';
-        showToast('Schermo tenuto sempre acceso ✓');
-        wakeLock.addEventListener('release', () => {
-          wakeLock = null;
-          btnWakeLock.classList.remove('active-toggle');
-          btnWakeLock.textContent = '☀️ Schermo sempre acceso';
-        });
-      } catch (e) {
-        showToast('Impossibile attivare schermo sempre acceso');
-      }
+      wantWakeLock = true;
+      await requestWakeLock(false);
     }
   }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && wantWakeLock && !wakeLock) {
+      requestWakeLock(true);
+    }
+  });
   btnWakeLock.addEventListener('click', toggleWakeLock);
 
   document.getElementById('btnOpenDocx').addEventListener('click', () => {

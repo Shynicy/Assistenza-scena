@@ -1,7 +1,7 @@
 {
-  "name": "Assistenza Scena – Mamma Mia",
-  "short_name": "Mamma Mia",
-  "description": "Copione regia con targhe Cambio Scena e Piano Cambi Scena interattivo offline",
+  "name": "Assistenza scena",
+  "short_name": "Assistenza scena",
+  "description": "Copione regia Mamma Mia con targhe Cambio Scena e Piano Cambi Scena interattivo offline",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

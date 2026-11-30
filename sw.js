@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mamma-mia-scena-v2';
+const CACHE_NAME = 'mamma-mia-scena-v3';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -70,7 +70,7 @@ self.addEventListener('message', async (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
-  const isNavOrHtml = event.request.mode === 'navigate' || reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('.html');
+  const isNavOrHtml = event.request.mode === 'navigate' || reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('.html') || reqUrl.pathname.endsWith('.webmanifest');
 
   // Network-first for HTML so phone PWA always picks up latest updates when online (falls back to cache offline!)
   if (isNavOrHtml) {
