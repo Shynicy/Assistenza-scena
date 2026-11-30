@@ -860,6 +860,8 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  .modal-btn-flip { display: none; }
+
   /* ==================== TABLET & MOBILE OPTIMIZATIONS ==================== */
   @media (max-width: 980px) {
     .brand-sub { display: none; }
@@ -889,8 +891,7 @@
       border-radius: 3px;
     }
 
-    /* STACKED MOBILE TARGA: fits 100% INSIDE the 14.7% left margin of the PDF!
-       Zero clipping off screen, zero overlap with character names, huge thumb hit-area! */
+    /* STACKED MOBILE TARGA: fits 100% INSIDE the 14.7% left margin of the PDF! */
     .badge-anchor {
       left: 2px;
       right: 86.2%;
@@ -910,19 +911,10 @@
       border-bottom-width: 5px;
       border-left-width: 5px;
     }
-    .badge-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .badge-num {
-      padding: 0.5px 4px;
-      font-size: 7.5px;
-      margin-top: 1px;
-    }
+    .badge-text { display: flex; flex-direction: column; gap: 0; }
+    .badge-num { padding: 0.5px 4px; font-size: 7.5px; margin-top: 1px; }
     .badge-anchor .badge-tip { display: none; }
 
-    /* Compact exact CUE marker on mobile */
     .cue-marker {
       left: 3px;
       right: 86.4%;
@@ -933,44 +925,163 @@
     }
     .cue-label-word { display: none; }
 
-    /* Mobile Modal: generous tap-outside margin top & bottom + crisp readable layout */
-    .modal-backdrop {
-      padding: max(36px, calc(var(--safe-top) + 28px)) 8px max(34px, calc(var(--safe-bottom) + 22px));
-    }
-    .modal-card {
-      max-height: calc(100dvh - 120px);
-      border-radius: 12px;
-    }
-    .modal-header {
-      padding: 9px 12px;
-      gap: 6px;
-    }
-    .modal-doc-title { display: none; }
-    .modal-active-pill { font-size: 12px; padding: 3px 9px; }
-    .modal-btn { height: 30px; padding: 0 8px; font-size: 11.5px; }
-    .modal-btn-txt { display: none; }
-
-    .focus-strip {
-      padding: 9px 12px;
-      gap: 6px;
-      font-size: 12.5px;
-      max-height: 36vh;
-      overflow-y: auto;
-    }
-    .chip { font-size: 11.5px; padding: 3px 8px; }
-
-    table.docx-table { font-size: 12px; }
-    table.docx-table thead th { font-size: 11px; padding: 7px 6px; }
-    table.docx-table tbody td { padding: 7px 6px; }
-    table.docx-table tbody td:nth-child(2) { min-width: 105px; }
-    table.docx-table tbody td:nth-child(3) { min-width: 165px; }
-
     .next-cue-pill {
       left: 10px;
       right: 10px;
       justify-content: center;
       padding: 9px 14px;
       font-size: 12.5px;
+    }
+  }
+
+  /* ==================== PHONE MODAL: ALWAYS LANDSCAPE (ALL 9 COLUMNS VISIBLE!) ==================== */
+  /* Case A: Phone held VERTICALLY (portrait) -> rotate modal 90deg into full landscape automatically! */
+  @media (max-width: 720px) and (orientation: portrait) {
+    .modal-backdrop {
+      padding: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-stage {
+      /* Rotated 90deg via fixed centering (immune to flex shrink!):
+         local width = phone height minus top/bottom dark tap margins;
+         local height = phone width minus left/right dark tap margins! */
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: calc(100dvh - 88px - var(--safe-top) - var(--safe-bottom));
+      height: calc(100dvw - 44px);
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    body.modal-flip-180 .modal-stage {
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+    .modal-stage .modal-card {
+      width: 100%;
+      height: calc(100% - 26px);
+      max-height: none;
+      border-radius: 10px;
+      pointer-events: auto;
+    }
+    .modal-stage .backdrop-hint {
+      margin-top: 5px;
+      padding: 2px 12px;
+      font-size: 10.5px;
+    }
+    .modal-btn-flip { display: inline-flex; }
+  }
+
+  /* Case B: Phone ALREADY rotated horizontally (native landscape) -> upright full-width landscape modal */
+  @media (max-height: 540px) and (orientation: landscape) {
+    .modal-backdrop {
+      padding: 16px 26px 10px;
+    }
+    .modal-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .modal-stage .modal-card {
+      width: 100%;
+      max-height: calc(100dvh - 54px);
+      height: calc(100dvh - 54px);
+      border-radius: 10px;
+      pointer-events: auto;
+    }
+    .modal-stage .backdrop-hint {
+      margin-top: 5px;
+      padding: 2px 12px;
+      font-size: 10.5px;
+    }
+  }
+
+  /* Shared compact 9-column landscape table sizing for BOTH portrait-rotated & native-landscape phones */
+  @media (max-width: 720px) and (orientation: portrait),
+         (max-height: 540px) and (orientation: landscape) {
+    .modal-header {
+      padding: 5px 10px;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .modal-doc-title { display: none; }
+    .modal-active-pill {
+      font-size: 11.5px;
+      padding: 2px 8px;
+    }
+    .modal-controls { gap: 4px; flex-shrink: 0; }
+    .modal-btn { height: 26px; padding: 0 7px; font-size: 11px; border-radius: 6px; }
+    .modal-btn-txt { display: none; }
+
+    /* All 9 columns are already 100% visible side-by-side in landscape -> hide redundant focus-strip for maximum table height! */
+    .focus-strip { display: none; }
+
+    /* Fit ALL 9 columns cleanly side-by-side with ZERO horizontal cutoff! */
+    table.docx-table {
+      table-layout: fixed;
+      width: 100%;
+      font-size: 10px;
+      line-height: 1.25;
+    }
+    table.docx-table thead th {
+      font-size: 9px;
+      line-height: 1.15;
+      padding: 5px 4px;
+      word-break: break-word;
+    }
+    table.docx-table tbody td {
+      padding: 5px 4px;
+      min-width: 0 !important;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    table.docx-table tbody td:first-child { font-size: 10px; }
+    table.docx-table tbody td:nth-child(8) { font-size: 9.5px; white-space: normal; }
+    table.docx-table tbody tr.highlighted td {
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+    table.docx-table tbody tr.highlighted td:first-child { font-size: 11px; }
+    table.docx-table tbody tr.highlighted td:first-child::before { font-size: 8.5px; }
+
+    /* Exact proportional widths across all 9 columns = 100% */
+    table.docx-table th:nth-child(1), table.docx-table td:nth-child(1) { width: 4.5%; }
+    table.docx-table th:nth-child(2), table.docx-table td:nth-child(2) { width: 11.5%; }
+    table.docx-table th:nth-child(3), table.docx-table td:nth-child(3) { width: 19.5%; }
+    table.docx-table th:nth-child(4), table.docx-table td:nth-child(4) { width: 12.5%; }
+    table.docx-table th:nth-child(5), table.docx-table td:nth-child(5) { width: 12.5%; }
+    table.docx-table th:nth-child(6), table.docx-table td:nth-child(6) { width: 11.5%; }
+    table.docx-table th:nth-child(7), table.docx-table td:nth-child(7) { width: 9.5%; }
+    table.docx-table th:nth-child(8), table.docx-table td:nth-child(8) { width: 7.5%; }
+    table.docx-table th:nth-child(9), table.docx-table td:nth-child(9) { width: 11%; }
+
+    .hl-green, .hl-yellow, .hl-red { padding: 0.5px 3px; }
+  }
+
+  /* Desktop wrapper for .modal-stage stays transparent & full width */
+  @media (min-width: 721px) and (min-height: 541px) {
+    .modal-stage {
+      width: min(1320px, 100%);
+      max-height: calc(100dvh - 64px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .modal-stage .modal-card {
+      pointer-events: auto;
     }
   }
 </style>
@@ -1058,30 +1169,33 @@
 
 <!-- ==================== DOCX MODAL OVERLAY ==================== -->
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalActivePill">
-  <div class="modal-card" id="modalCard">
-    <div class="modal-header">
-      <div class="modal-title-wrap">
-        <span class="modal-doc-title">📄 Piano Cambi Scena – Mamma Mia (DX)</span>
-        <span class="modal-active-pill" id="modalActivePill">#1 · Sc. 1 – Prologo</span>
+  <div class="modal-stage" id="modalStage">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-doc-title">📄 Piano Cambi Scena – Mamma Mia (DX)</span>
+          <span class="modal-active-pill" id="modalActivePill">#1 · Sc. 1 – Prologo</span>
+        </div>
+        <div class="modal-controls">
+          <button class="modal-btn" id="btnModalPrev" title="Precedente">←<span class="modal-btn-txt"> Prec.</span></button>
+          <button class="modal-btn" id="btnModalNext" title="Successivo"><span class="modal-btn-txt">Succ. </span>→</button>
+          <button class="modal-btn modal-btn-flip" id="btnModalFlip" title="Capovolgi orientamento orizzontale (180°)">↻</button>
+          <button class="modal-btn" id="btnModalJump" title="Vai nel copione">↗<span class="modal-btn-txt"> Copione</span></button>
+          <button class="modal-btn close-btn" id="btnModalClose" title="Chiudi">✕<span class="modal-btn-txt"> Chiudi</span></button>
+        </div>
       </div>
-      <div class="modal-controls">
-        <button class="modal-btn" id="btnModalPrev" title="Precedente">←<span class="modal-btn-txt"> Prec.</span></button>
-        <button class="modal-btn" id="btnModalNext" title="Successivo"><span class="modal-btn-txt">Succ. </span>→</button>
-        <button class="modal-btn" id="btnModalJump" title="Vai nel copione">↗<span class="modal-btn-txt"> Copione</span></button>
-        <button class="modal-btn close-btn" id="btnModalClose" title="Chiudi">✕<span class="modal-btn-txt"> Chiudi</span></button>
+
+      <div class="focus-strip" id="focusStrip"></div>
+
+      <div class="docx-table-wrap" id="docxTableWrap">
+        <table class="docx-table has-highlight" id="docxTable">
+          <thead id="docxThead"></thead>
+          <tbody id="docxTbody"></tbody>
+        </table>
       </div>
     </div>
-
-    <div class="focus-strip" id="focusStrip"></div>
-
-    <div class="docx-table-wrap" id="docxTableWrap">
-      <table class="docx-table has-highlight" id="docxTable">
-        <thead id="docxThead"></thead>
-        <tbody id="docxTbody"></tbody>
-      </table>
-    </div>
+    <div class="backdrop-hint">Tocca o clicca fuori dal riquadro per tornare al copione</div>
   </div>
-  <div class="backdrop-hint">Tocca o clicca fuori dal riquadro per tornare al copione</div>
 </div>
 
 <script>
@@ -1346,16 +1460,39 @@ function getPageSrc(idx) { return './' + PAGE_FILES[idx]; }
 
     const targetTr = rowTrMap.get(activeRowNum);
     if (targetTr && scrollCenter) {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+      const centerNow = () => {
         const container = docxTableWrap;
-        const headH = docxThead.offsetHeight || 42;
+        void container.offsetHeight;
+        const headH = docxThead.offsetHeight || 38;
         const rowCenter = targetTr.offsetTop + targetTr.offsetHeight / 2;
         const viewCenter = headH + (container.clientHeight - headH) / 2;
         container.scrollTop = Math.max(0, rowCenter - viewCenter);
         container.scrollLeft = 0;
-      }));
+      };
+      centerNow();
+      requestAnimationFrame(() => {
+        centerNow();
+        requestAnimationFrame(centerNow);
+      });
+      setTimeout(centerNow, 80);
     }
   }
+
+  // Flip 180deg option for portrait-rotated landscape modal (left-handed vs right-handed tilt)
+  try {
+    if (localStorage.getItem('mm_modal_flip') === '1') {
+      document.body.classList.add('modal-flip-180');
+    }
+  } catch(_) {}
+  document.getElementById('btnModalFlip').addEventListener('click', () => {
+    const flipped = document.body.classList.toggle('modal-flip-180');
+    try { localStorage.setItem('mm_modal_flip', flipped ? '1' : '0'); } catch(_) {}
+  });
+  window.addEventListener('orientationchange', () => {
+    if (modalBackdrop.classList.contains('open')) {
+      setTimeout(() => highlightDocxRow(activeRowNum, true), 120);
+    }
+  });
 
   function openDocxModal(rowNum) {
     modalBackdrop.classList.add('open');
@@ -1372,10 +1509,10 @@ function getPageSrc(idx) { return './' + PAGE_FILES[idx]; }
   // CLICK OR TAP OUTSIDE THE MODAL FRAME -> INSTANT RETURN TO SCRIPT!
   let backdropPointerDown = false;
   modalBackdrop.addEventListener('pointerdown', (e) => {
-    backdropPointerDown = (e.target === modalBackdrop);
+    backdropPointerDown = !modalCard.contains(e.target);
   });
   modalBackdrop.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop && backdropPointerDown) closeDocxModal();
+    if (!modalCard.contains(e.target) && backdropPointerDown) closeDocxModal();
     backdropPointerDown = false;
   });
   modalCard.addEventListener('click', (e) => e.stopPropagation());
@@ -1624,6 +1761,7 @@ function getPageSrc(idx) { return './' + PAGE_FILES[idx]; }
   if (typeof IS_STANDALONE === 'undefined' && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
     offlineStatus.textContent = '⏳ Salvataggio offline in corso...';
     navigator.serviceWorker.register('./sw.js').then(reg => {
+      reg.update().catch(() => {});
       navigator.serviceWorker.addEventListener('message', (ev) => {
         const d = ev.data || {};
         if (d.type === 'CACHE_PROGRESS') {

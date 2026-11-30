@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mamma-mia-scena-v1';
+const CACHE_NAME = 'mamma-mia-scena-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -69,6 +69,24 @@ self.addEventListener('message', async (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  const isNavOrHtml = event.request.mode === 'navigate' || reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('.html');
+
+  // Network-first for HTML so phone PWA always picks up latest updates when online (falls back to cache offline!)
+  if (isNavOrHtml) {
+    event.respondWith(
+      fetch(event.request).then(resp => {
+        if (resp && resp.ok) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+        }
+        return resp;
+      }).catch(() => caches.match(event.request, { ignoreSearch: true }).then(c => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Cache-first for all 73 WebP pages & icons -> instantaneous & 100% offline!
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then(cached => {
       if (cached) return cached;
