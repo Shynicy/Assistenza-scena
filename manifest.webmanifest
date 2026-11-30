@@ -1,0 +1,26 @@
+{
+  "name": "Assistenza Scena – Mamma Mia",
+  "short_name": "Mamma Mia",
+  "description": "Copione regia con targhe Cambio Scena e Piano Cambi Scena interattivo offline",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141920",
+  "theme_color": "#1d242e",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
