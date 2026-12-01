@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mamma-mia-scena-v5';
+const CACHE_NAME = 'mamma-mia-scena-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',

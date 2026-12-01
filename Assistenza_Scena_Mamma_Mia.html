@@ -853,8 +853,7 @@
     <div class="offline-pill" id="offlineStatus">📱 Modalità app pronta</div>
     <button class="btn" id="btnWakeLock" style="height:28px;font-size:11.5px;flex:1;">☀️ Schermo acceso</button>
     <button class="btn" id="btnTopPage" style="height:28px;font-size:11.5px;">⬆ Pag. 1</button>
-    <button class="btn" id="btnGhSettings" style="height:28px;font-size:11.5px;flex:1;">🔑 Collega GitHub</button>
-    <button class="btn" id="btnRefreshPiano" style="height:28px;font-size:11.5px;" title="Scarica l'ultima versione del Piano da GitHub">🔄 Sincronizza</button>
+    <button class="btn" id="btnGhSettings" style="height:28px;font-size:11.5px;flex:1 1 100%;">🔑 Collega GitHub (salvataggio automatico)</button>
   </div>
   <div class="drawer-list" id="drawerList"></div>
 </aside>
@@ -924,8 +923,7 @@
 
       <div class="submodal-actions">
         <button class="btn" id="btnCancelCell" type="button">Annulla</button>
-        <button class="btn primary" id="btnApplyCell" type="button">✓ Applica</button>
-        <button class="btn green" id="btnApplyPushCell" type="button">☁️ Salva e Push GitHub</button>
+        <button class="btn green" id="btnApplyPushCell" type="button" style="min-width:130px;">✓ Salva</button>
       </div>
     </div>
   </div>
@@ -1436,14 +1434,14 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
     btnPushGithub.classList.toggle('visible', show);
     btnPushGithub.disabled = isPushing;
     if (isPushing) {
-      btnPushGithub.textContent = '⏳ Invio...';
+      btnPushGithub.textContent = '⏳ Salvataggio...';
     } else if (pendingEditsCount > 0) {
-      btnPushGithub.textContent = `☁️ Push (${pendingEditsCount})`;
+      btnPushGithub.textContent = `⚠️ In coda (${pendingEditsCount})`;
     }
     const hasTok = !!getGhToken();
-    editSyncLabel.textContent = hasTok ? '🟢 GitHub pronto' : '⚠️ Token GitHub da collegare';
+    editSyncLabel.textContent = hasTok ? '🟢 Salvataggio automatico attivo' : '⚠️ Collega GitHub una volta per salvare';
     const btnGh = document.getElementById('btnGhSettings');
-    if (btnGh) btnGh.textContent = hasTok ? '🟢 GitHub OK' : '🔑 Collega GitHub';
+    if (btnGh) btnGh.textContent = hasTok ? '🟢 GitHub collegato (sync auto)' : '🔑 Collega GitHub (salvataggio auto)';
   }
 
   function setEditMode(on) {
@@ -1470,6 +1468,8 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
 
     modalBackdrop.classList.add('open');
     highlightDocxRow(rowNum, true);
+    // Quietly fetch freshest data from GitHub if online & no local queued edits
+    pullLatestPiano();
   }
 
   function closeDocxModal(restoreScroll = true) {
@@ -1735,14 +1735,12 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
 
   document.getElementById('btnCancelCell').addEventListener('click', closeCellEditor);
   document.getElementById('btnCancelCellTop').addEventListener('click', closeCellEditor);
-  document.getElementById('btnApplyCell').addEventListener('click', () => {
-    const rn = commitEditedCell();
-    if (rn) showToast(`Riga #${rn} aggiornata localmente — premi ☁️ Push per inviare su GitHub`);
-  });
   document.getElementById('btnApplyPushCell').addEventListener('click', async () => {
     const rn = commitEditedCell();
     if (rn) await pushPianoToGithub(`Aggiorna Riga #${rn} da app`);
   });
+  editSyncLabel.style.cursor = 'pointer';
+  editSyncLabel.addEventListener('click', () => openGhModal());
 
   // ==================== 5. DIRECT GITHUB PUSH & SYNC (CONTENTS API) ====================
   function getGhToken() {
@@ -1821,10 +1819,10 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
 
       pendingEditsCount = 0;
       try { localStorage.setItem(LS_PENDING, '0'); } catch(_) {}
-      showToast('✅ Salvato su GitHub! Il file Word si aggiorna in automatico.', false, 4000);
+      showToast('✅ Salvato e sincronizzato online!', false, 3200);
       return true;
     } catch (err) {
-      showToast('❌ ' + (err && err.message ? err.message : 'Errore invio su GitHub'), true, 4800);
+      showToast('❌ ' + (err && err.message ? err.message : 'Errore salvataggio su GitHub'), true, 4800);
       if (String(err && err.message || '').toLowerCase().includes('token') || String(err && err.message || '').includes('Permesso')) {
         openGhModal(err.message);
       }
@@ -1840,52 +1838,63 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
     pushPianoToGithub('Aggiorna piano cambi scena da app');
   });
 
-  // Pull latest piano_cambi_scena.json on startup or manual refresh (never clobbers unpushed local edits!)
-  async function pullLatestPiano(manual = false) {
+  // 100% Automatic real-time pull from GitHub (works on load, reload, app resume & modal open!)
+  let lastPullTs = 0;
+  async function pullLatestPiano(force = false) {
     if (typeof IS_STANDALONE !== 'undefined' || !location.protocol.startsWith('http')) return;
+    if (!navigator.onLine) return;
+    // If there are queued offline edits, push them automatically first!
     if (pendingEditsCount > 0) {
-      if (manual) showToast('Hai modifiche locali non ancora inviate: premi ☁️ Push prima di sincronizzare.', true, 4000);
+      if (getGhToken()) await pushPianoToGithub('Sincronizza modifiche offline da app');
       return;
     }
-    if (!navigator.onLine) {
-      if (manual) showToast('Sei offline: uso la copia salvata sul telefono.', true);
-      return;
-    }
+    const now = Date.now();
+    if (!force && (now - lastPullTs) < 4000) return;
+    lastPullTs = now;
+
     try {
       let data = null;
       const token = getGhToken();
       const { owner, repo, branch, file } = APP_DATA.github;
-      if (token) {
-        // GitHub API gives 0-second fresh content (bypasses Pages CDN delay!)
-        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${file}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`, {
-          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+      // Query GitHub Contents API directly for 0-second fresh commits (no Pages CDN delay!)
+      const apiHdrs = { 'Accept': 'application/vnd.github+json' };
+      if (token) apiHdrs['Authorization'] = `Bearer ${token}`;
+      try {
+        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${file}?ref=${encodeURIComponent(branch)}&_t=${now}`, {
+          headers: apiHdrs,
           cache: 'no-store'
         });
         if (r.ok) {
           const j = await r.json();
           if (j && j.content) data = JSON.parse(base64ToUtf8(j.content));
         }
-      }
+      } catch (_) {}
+
       if (!data) {
-        const r2 = await fetch(`./${file}?_t=${Date.now()}`, { cache: 'no-store' });
+        const r2 = await fetch(`./${file}?_t=${now}`, { cache: 'no-store' });
         if (r2.ok) data = await r2.json();
       }
       if (data && Array.isArray(data.rows) && data.rows.length === APP_DATA.rows.length) {
-        APP_DATA.rows = data.rows;
-        if (Array.isArray(data.headers)) APP_DATA.headers = data.headers;
-        syncMarkersFromRows();
-        try { localStorage.setItem(LS_OVERRIDE, JSON.stringify({ headers: APP_DATA.headers, rows: APP_DATA.rows })); } catch(_) {}
-        buildDocxTableRows();
-        renderDrawerItems();
-        if (modalBackdrop.classList.contains('open')) highlightDocxRow(activeRowNum, false);
-        if (manual) showToast('✅ Piano cambi scena aggiornato da GitHub!');
+        const prevSig = JSON.stringify(APP_DATA.rows);
+        const nextSig = JSON.stringify(data.rows);
+        if (prevSig !== nextSig) {
+          APP_DATA.rows = data.rows;
+          if (Array.isArray(data.headers)) APP_DATA.headers = data.headers;
+          syncMarkersFromRows();
+          try { localStorage.setItem(LS_OVERRIDE, JSON.stringify({ headers: APP_DATA.headers, rows: APP_DATA.rows })); } catch(_) {}
+          buildDocxTableRows();
+          renderDrawerItems();
+          if (modalBackdrop.classList.contains('open')) highlightDocxRow(activeRowNum, false);
+        }
       }
-    } catch (_) {
-      if (manual) showToast('Impossibile aggiornare da GitHub al momento.', true);
-    }
+    } catch (_) {}
   }
 
-  document.getElementById('btnRefreshPiano').addEventListener('click', () => pullLatestPiano(true));
+  // Auto-sync whenever connection returns or user switches back to the app/tab!
+  window.addEventListener('online', () => { pullLatestPiano(true); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') pullLatestPiano(false);
+  });
 
   // ==================== 6. GITHUB TOKEN SETTINGS MODAL ====================
   const ghModalBackdrop = document.getElementById('ghModalBackdrop');
@@ -2172,7 +2181,7 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
   }
 
   updatePushUi();
-  pullLatestPiano(false);
+  pullLatestPiano(true);
 
   function applyInitialRoute() {
     if (location.hash) {
