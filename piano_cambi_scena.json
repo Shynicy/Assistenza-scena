@@ -854,7 +854,7 @@
       "num": 11,
       "scene": "Sc. 9 – Osteria (interno scena)",
       "cue": "Sam G: «Passione? è un reato penale contro gli ABBA!» → Luci off, occhio di bue su Sempronius in platea",
-      "entrano": "Taverna + telo iuta, \npedana laterale a dx \n(al posto del bar)",
+      "entrano": "Osteria + telo iuta, \npedana laterale a dx \n(al posto del bar)",
       "oggetti": "Chitarra; microfono gelato (Sempronius)",
       "spostano": "Il bar si sposta al centro e si gira (bancone)",
       "escono": "",
@@ -900,7 +900,7 @@
         [
           [
             {
-              "text": "Taverna + telo iuta, ",
+              "text": "Osteria + telo iuta, ",
               "hl": "green",
               "bold": false,
               "italic": false
