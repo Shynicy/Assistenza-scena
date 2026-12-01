@@ -1703,7 +1703,7 @@
       "num": 20,
       "scene": "Sc. 15 – Sophie confessa la verità a Sky",
       "cue": "Tanya A: «Harry! Almeno questa è fatta.» → Buio + stacchetto SOS",
-      "entrano": "Sgabello (al centro)",
+      "entrano": "1 sgabello",
       "oggetti": "Assegno; chitarra",
       "spostano": "",
       "escono": "",
@@ -1749,7 +1749,7 @@
         [
           [
             {
-              "text": "Sgabello (al centro)",
+              "text": "1 sgabello",
               "hl": "green",
               "bold": false,
               "italic": false
@@ -1797,7 +1797,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Sgabello (al centro)",
+      "escono": "",
       "tipo": "",
       "note": "",
       "cells_rich": [
@@ -1848,16 +1848,7 @@
         [],
         [],
         [],
-        [
-          [
-            {
-              "text": "Sgabello (al centro)",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [],
         []
       ]
