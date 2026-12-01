@@ -690,7 +690,7 @@
       "num": 9,
       "scene": "Sc. 8 – Dancing Queen",
       "cue": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
-      "entrano": "Sedia per Rosie",
+      "entrano": "",
       "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
       "spostano": "",
       "escono": "valigie",
@@ -733,16 +733,7 @@
             }
           ]
         ],
-        [
-          [
-            {
-              "text": "Sedia per Rosie",
-              "hl": "green",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [
           [
             {
