@@ -793,7 +793,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Sedia Rosie",
+      "escono": "",
       "tipo": "MUS",
       "note": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
       "cells_rich": [
@@ -836,16 +836,7 @@
         [],
         [],
         [],
-        [
-          [
-            {
-              "text": "Sedia Rosie",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [
           [
             {
