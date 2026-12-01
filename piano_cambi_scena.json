@@ -865,7 +865,7 @@
       "cue": "Sam G: «Passione? è un reato penale contro gli ABBA!» → Luci off, occhio di bue su Sempronius in platea",
       "entrano": "Osteria + telo iuta, \npedana laterale a dx \n(al posto del bar)",
       "oggetti": "Chitarra; microfono gelato (Sempronius)",
-      "spostano": "Il bar si sposta al centro e si gira (bancone)",
+      "spostano": "Il bar si sposta al centro e si gira (bancone) + tavolino con sedie al posto della pedana",
       "escono": "",
       "tipo": "BUIO (durante Kisses of fire in platea)",
       "note": "",
@@ -945,7 +945,7 @@
         [
           [
             {
-              "text": "Il bar si sposta al centro e si gira (bancone)",
+              "text": "Il bar si sposta al centro e si gira (bancone) + tavolino con sedie al posto della pedana",
               "hl": "yellow",
               "bold": false,
               "italic": false
