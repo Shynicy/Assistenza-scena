@@ -1357,7 +1357,7 @@
       "num": 16,
       "scene": "Sc. 13 – Tempo di discussioni",
       "cue": "Fine Voulez-vous (Sophie sviene) → luci off + stacchetto Super Trouper",
-      "entrano": "Bar e 2 sgabelli",
+      "entrano": "Bar e 2 sgabelli + roba sul bancone (cesta dietro bar)",
       "oggetti": "Cornamusa; panchina",
       "spostano": "",
       "escono": "Pedana",
@@ -1403,7 +1403,7 @@
         [
           [
             {
-              "text": "Bar e 2 sgabelli",
+              "text": "Bar e 2 sgabelli + roba sul bancone (cesta dietro bar)",
               "hl": "green",
               "bold": false,
               "italic": false
