@@ -263,7 +263,7 @@
       "entrano": "Kalokairi",
       "oggetti": "",
       "spostano": "",
-      "escono": "Taverna + telo iuta, \nbancone",
+      "escono": "Osteria + telo iuta, \nbancone",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto Waterloo: primi 10-12 s della base",
       "cells_rich": [
@@ -324,7 +324,7 @@
         [
           [
             {
-              "text": "Taverna + telo iuta, ",
+              "text": "Osteria + telo iuta, ",
               "hl": "red",
               "bold": false,
               "italic": false
