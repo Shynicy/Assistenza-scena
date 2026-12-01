@@ -973,7 +973,7 @@
       "entrano": "",
       "oggetti": "Portafoglio con foto (Sam)",
       "spostano": "Un tavolino si sposta a dx (al posto della pedana)",
-      "escono": "Taverna + telo iuta, \npedana",
+      "escono": "Osteria + telo iuta, \npedana",
       "tipo": "BUIO 5 s",
       "note": "",
       "cells_rich": [
@@ -1037,7 +1037,7 @@
         [
           [
             {
-              "text": "Taverna + telo iuta, ",
+              "text": "Osteria + telo iuta, ",
               "hl": "red",
               "bold": false,
               "italic": false
