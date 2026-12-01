@@ -106,7 +106,7 @@
       "num": 2,
       "scene": "Sc. 2 – Money Money Money",
       "cue": "Sophie: «…serviva un piccolo aiutino… dal portafoglio!» → Buio + effetto diario",
-      "entrano": "Taverna + telo iuta, \nbancone centrale",
+      "entrano": "Osteria + telo iuta, \nbancone centrale",
       "oggetti": "",
       "spostano": "",
       "escono": "",
@@ -152,7 +152,7 @@
         [
           [
             {
-              "text": "Taverna + telo iuta, ",
+              "text": "Osteria + telo iuta, ",
               "hl": "green",
               "bold": false,
               "italic": false
