@@ -1162,7 +1162,7 @@
       "cue": "Rosie G: «Un sacco di torta!» → Buio + stacchetto Mamma mia",
       "entrano": "Kalokairi",
       "oggetti": "",
-      "spostano": "Bancone a destra e si gira (bar) + 2 sgabelli ?\nSOLO APPOGGIO ?",
+      "spostano": "Bancone a destra e si gira (bar) + 2 sgabelli",
       "escono": "Tutto",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: da 1:08 a 1:25 della base",
@@ -1217,22 +1217,8 @@
         [
           [
             {
-              "text": "Bancone a destra e si gira (bar)",
+              "text": "Bancone a destra e si gira (bar) + 2 sgabelli ",
               "hl": "yellow",
-              "bold": false,
-              "italic": false
-            },
-            {
-              "text": " + 2 sgabelli ?",
-              "hl": null,
-              "bold": false,
-              "italic": false
-            }
-          ],
-          [
-            {
-              "text": "SOLO APPOGGIO ?",
-              "hl": null,
               "bold": false,
               "italic": false
             }
