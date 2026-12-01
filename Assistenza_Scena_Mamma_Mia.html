@@ -567,37 +567,26 @@
   .submodal-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
   .submodal-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 
-  .hl-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-  .hl-toolbar-label { font-size: 11px; font-weight: 700; color: #94a3b8; width: 100%; }
-  .hl-btn {
-    flex: 1 1 70px;
-    height: 36px;
-    border-radius: 8px;
-    border: 2px solid transparent;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
+  .auto-hl-pill {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    user-select: none;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    align-self: flex-start;
   }
-  .hl-btn:active { transform: scale(0.96); }
-  .hl-btn-green  { background: #86efac; color: #052e16; border-color: #22c55e; }
-  .hl-btn-yellow { background: #fde047; color: #422006; border-color: #ca8a04; }
-  .hl-btn-red    { background: #fca5a5; color: #450a0a; border-color: #ef4444; }
-  .hl-btn-none   { background: #f1f5f9; color: #334155; border-color: #94a3b8; }
+  .auto-hl-pill.green  { background: #86efac; color: #052e16; border: 1px solid #22c55e; }
+  .auto-hl-pill.yellow { background: #fde047; color: #422006; border: 1px solid #ca8a04; }
+  .auto-hl-pill.red    { background: #fca5a5; color: #450a0a; border: 1px solid #ef4444; }
+  .auto-hl-pill.none   { display: none; }
 
-  .cell-editor-area {
-    min-height: 110px;
+  .cell-editor-textarea {
+    width: 100%;
+    min-height: 115px;
     max-height: 220px;
-    overflow-y: auto;
+    resize: vertical;
     background: #ffffff;
     color: #0f172a;
     border: 2px solid #475569;
@@ -605,12 +594,13 @@
     padding: 11px 12px;
     font-family: "Calibri", "Segoe UI", -apple-system, Arial, sans-serif;
     font-size: 16px;
-    line-height: 1.48;
+    line-height: 1.45;
     outline: none;
-    white-space: pre-wrap;
-    word-break: break-word;
   }
-  .cell-editor-area:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }
+  .cell-editor-textarea:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }
+  .cell-editor-textarea.col-green  { background: #f0fdf4; border-color: #22c55e; }
+  .cell-editor-textarea.col-yellow { background: #fefce8; border-color: #eab308; }
+  .cell-editor-textarea.col-red    { background: #fef2f2; border-color: #ef4444; }
 
   .submodal-actions {
     display: flex;
@@ -883,7 +873,7 @@
       </div>
 
       <div class="edit-mode-banner">
-        <span>✏️ Modalità modifica attiva — tocca una cella per modificare testo ed evidenziatori</span>
+        <span>✏️ Modalità modifica attiva — tocca una cella qualsiasi per cambiarne il testo</span>
         <span id="editSyncLabel" style="font-weight:600;opacity:0.85;"></span>
       </div>
 
@@ -911,16 +901,8 @@
       <button class="btn btn-icon" id="btnCancelCellTop" style="height:30px;width:30px;">✕</button>
     </div>
     <div class="submodal-body">
-      <div class="hl-toolbar">
-        <div class="hl-toolbar-label">Evidenziatore (seleziona singole parole, oppure tocca subito per tutta la cella):</div>
-        <button class="hl-btn hl-btn-green" data-hl="green" type="button">🟢 Verde</button>
-        <button class="hl-btn hl-btn-yellow" data-hl="yellow" type="button">🟡 Giallo</button>
-        <button class="hl-btn hl-btn-red" data-hl="red" type="button">🔴 Rosso</button>
-        <button class="hl-btn hl-btn-none" data-hl="none" type="button">⬜ Nessuno</button>
-      </div>
-
-      <div class="cell-editor-area" id="cellEditorArea" contenteditable="true" spellcheck="true"></div>
-
+      <div class="auto-hl-pill none" id="cellAutoHlPill"></div>
+      <textarea class="cell-editor-textarea" id="cellEditorInput" placeholder="Scrivi qui il contenuto della cella..." spellcheck="true"></textarea>
       <div class="submodal-actions">
         <button class="btn" id="btnCancelCell" type="button">Annulla</button>
         <button class="btn green" id="btnApplyPushCell" type="button" style="min-width:130px;">✓ Salva</button>
@@ -1295,16 +1277,26 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
   }, { passive: false });
 
   // ==================== 3. RENDER DOCX TABLE & DRAWER ====================
-  function renderRichCell(paras) {
+  // Automatic fixed highlight per column: Col 3 (ENTRANO)=green, Col 5 (SPOSTANO)=yellow, Col 6 (ESCONO)=red
+  function getAutoColHighlight(colIdx) {
+    if (colIdx === 3) return 'green';
+    if (colIdx === 5) return 'yellow';
+    if (colIdx === 6) return 'red';
+    return null;
+  }
+
+  function renderRichCell(paras, colIdx = -1) {
     if (!paras || !paras.length) return '';
+    const autoHl = getAutoColHighlight(colIdx);
     return paras.map(runs => {
+      const plainLine = runs.map(r => r.text).join('');
+      if (autoHl && plainLine.trim()) {
+        return `<div><span class="hl-${autoHl}">${escHtml(plainLine)}</span></div>`;
+      }
       const html = runs.map(r => {
         let t = escHtml(r.text);
         if (r.bold) t = `<strong>${t}</strong>`;
         if (r.italic) t = `<em>${t}</em>`;
-        if (r.hl === 'green') t = `<span class="hl-green">${t}</span>`;
-        else if (r.hl === 'yellow') t = `<span class="hl-yellow">${t}</span>`;
-        else if (r.hl === 'red') t = `<span class="hl-red">${t}</span>`;
         return t;
       }).join('');
       return `<div>${html || '&nbsp;'}</div>`;
@@ -1331,7 +1323,7 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
       row.cells_rich.forEach((cellParas, cIdx) => {
         const td = document.createElement('td');
         td.dataset.col = cIdx;
-        td.innerHTML = (cIdx === 0) ? `<div>${row.num}</div>` : renderRichCell(cellParas);
+        td.innerHTML = (cIdx === 0) ? `<div>${row.num}</div>` : renderRichCell(cellParas, cIdx);
         if (cIdx > 0) {
           td.addEventListener('click', (e) => {
             if (editMode) {
@@ -1501,206 +1493,77 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
     jumpToMarker(num);
   });
 
-  // ==================== 4. RICH CELL EDITOR (TEXT + GREEN / YELLOW / RED / NONE HIGHLIGHTS) ====================
+  // ==================== 4. SIMPLE TEXTAREA CELL EDITOR (AUTOMATIC COLUMN HIGHLIGHTING!) ====================
   const cellEditorBackdrop = document.getElementById('cellEditorBackdrop');
   const cellEditorTitle = document.getElementById('cellEditorTitle');
   const cellEditorSub = document.getElementById('cellEditorSub');
-  const cellEditorArea = document.getElementById('cellEditorArea');
+  const cellAutoHlPill = document.getElementById('cellAutoHlPill');
+  const cellEditorInput = document.getElementById('cellEditorInput');
 
   let editingCell = null; // { rowNum, colIdx }
-  let savedRange = null;
 
-  function saveEditorSelection() {
-    const sel = window.getSelection();
-    if (sel && sel.rangeCount > 0) {
-      const r = sel.getRangeAt(0);
-      if (cellEditorArea.contains(r.commonAncestorContainer)) {
-        savedRange = r.cloneRange();
-      }
-    }
+  function cellsRichToPlain(paras) {
+    if (!paras || !paras.length) return '';
+    return paras.map(runs => runs.map(r => r.text).join('')).join('\n').trim();
   }
-  document.addEventListener('selectionchange', () => {
-    if (cellEditorBackdrop.classList.contains('open')) saveEditorSelection();
-  });
+
+  function plainToCellsRich(text, colIdx) {
+    const autoHl = getAutoColHighlight(colIdx);
+    const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    const paras = [];
+    lines.forEach(line => {
+      if (line.trim()) {
+        paras.push([{ text: line, hl: autoHl, bold: false, italic: false }]);
+      } else if (paras.length > 0) {
+        paras.push([]);
+      }
+    });
+    while (paras.length && !paras[paras.length - 1].length) paras.pop();
+    return paras;
+  }
 
   function openCellEditor(rowNum, colIdx) {
     const row = APP_DATA.rows[rowNum - 1];
     editingCell = { rowNum, colIdx };
-    savedRange = null;
     cellEditorTitle.textContent = APP_DATA.headers[colIdx] || 'Modifica cella';
     cellEditorSub.textContent = `Riga #${row.num} · ${row.scene}`;
-    cellEditorArea.innerHTML = renderRichCell(row.cells_rich[colIdx]);
-    if (!cellEditorArea.innerHTML.trim()) cellEditorArea.innerHTML = '<div><br></div>';
+
+    const autoHl = getAutoColHighlight(colIdx);
+    cellEditorInput.className = 'cell-editor-textarea' + (autoHl ? ' col-' + autoHl : '');
+    if (autoHl === 'green') {
+      cellAutoHlPill.className = 'auto-hl-pill green';
+      cellAutoHlPill.textContent = '🟢 Evidenziazione verde automatica';
+    } else if (autoHl === 'yellow') {
+      cellAutoHlPill.className = 'auto-hl-pill yellow';
+      cellAutoHlPill.textContent = '🟡 Evidenziazione gialla automatica';
+    } else if (autoHl === 'red') {
+      cellAutoHlPill.className = 'auto-hl-pill red';
+      cellAutoHlPill.textContent = '🔴 Evidenziazione rossa automatica';
+    } else {
+      cellAutoHlPill.className = 'auto-hl-pill none';
+      cellAutoHlPill.textContent = '';
+    }
+
+    cellEditorInput.value = cellsRichToPlain(row.cells_rich[colIdx]);
     cellEditorBackdrop.classList.add('open');
-    setTimeout(() => cellEditorArea.focus(), 40);
+    setTimeout(() => {
+      cellEditorInput.focus();
+      cellEditorInput.selectionStart = cellEditorInput.selectionEnd = cellEditorInput.value.length;
+    }, 40);
   }
 
   function closeCellEditor() {
     cellEditorBackdrop.classList.remove('open');
     editingCell = null;
-    savedRange = null;
   }
-
-  // Clean DOM -> cells_rich parser (handles div/p/br/spans/nested highlights/plain text)
-  function domToCellsRich(rootEl) {
-    const paras = [];
-    let currentRuns = [];
-
-    function pushRun(text, style) {
-      if (!text) return;
-      const clean = text.replace(/\u00a0/g, ' ');
-      if (currentRuns.length) {
-        const last = currentRuns[currentRuns.length - 1];
-        if (last.hl === style.hl && last.bold === style.bold && last.italic === style.italic) {
-          last.text += clean;
-          return;
-        }
-      }
-      currentRuns.push({ text: clean, hl: style.hl, bold: style.bold, italic: style.italic });
-    }
-
-    function flushPara() {
-      paras.push(currentRuns);
-      currentRuns = [];
-    }
-
-    function walk(node, style) {
-      if (node.nodeType === Node.TEXT_NODE) {
-        const parts = node.nodeValue.split('\n');
-        parts.forEach((p, idx) => {
-          if (idx > 0) flushPara();
-          pushRun(p, style);
-        });
-        return;
-      }
-      if (node.nodeType !== Node.ELEMENT_NODE) return;
-      const tag = node.tagName.toUpperCase();
-      if (tag === 'BR') {
-        flushPara();
-        return;
-      }
-      const nextStyle = { ...style };
-      if (tag === 'STRONG' || tag === 'B') nextStyle.bold = true;
-      if (tag === 'EM' || tag === 'I') nextStyle.italic = true;
-      if (node.classList.contains('hl-green')) nextStyle.hl = 'green';
-      else if (node.classList.contains('hl-yellow')) nextStyle.hl = 'yellow';
-      else if (node.classList.contains('hl-red')) nextStyle.hl = 'red';
-
-      const isBlock = (tag === 'DIV' || tag === 'P' || tag === 'LI');
-      if (isBlock && currentRuns.length > 0) flushPara();
-      Array.from(node.childNodes).forEach(ch => walk(ch, nextStyle));
-      if (isBlock && currentRuns.length > 0) flushPara();
-    }
-
-    Array.from(rootEl.childNodes).forEach(ch => walk(ch, { hl: null, bold: false, italic: false }));
-    if (currentRuns.length > 0) flushPara();
-
-    // Trim empty trailing/leading blank paragraphs
-    while (paras.length && !paras[paras.length - 1].some(r => r.text.trim())) paras.pop();
-    while (paras.length && !paras[0].some(r => r.text.trim())) paras.shift();
-    return paras;
-  }
-
-  // Apply highlight to selected range (OR whole cell if no text is selected!)
-  function applyHighlightToEditor(hlColor) {
-    const color = (hlColor === 'none') ? null : hlColor;
-    const sel = window.getSelection();
-    let range = null;
-    if (sel && sel.rangeCount > 0 && cellEditorArea.contains(sel.getRangeAt(0).commonAncestorContainer)) {
-      range = sel.getRangeAt(0);
-    } else if (savedRange && cellEditorArea.contains(savedRange.commonAncestorContainer)) {
-      range = savedRange;
-    }
-
-    // If nothing is selected (collapsed cursor), apply/clear highlight on the ENTIRE cell cleanly!
-    if (!range || range.collapsed) {
-      const paras = domToCellsRich(cellEditorArea);
-      const updated = paras.map(runs => runs.map(r => ({ ...r, hl: color })));
-      cellEditorArea.innerHTML = renderRichCell(updated) || '<div><br></div>';
-      savedRange = null;
-      return;
-    }
-
-    // Walk text nodes intersecting the selection range, splitting boundaries cleanly
-    const textNodes = [];
-    const walker = document.createTreeWalker(cellEditorArea, NodeFilter.SHOW_TEXT, null);
-    let n;
-    while ((n = walker.nextNode())) {
-      if (range.intersectsNode(n)) textNodes.push(n);
-    }
-
-    textNodes.forEach(tn => {
-      let start = (tn === range.startContainer) ? range.startOffset : 0;
-      let end = (tn === range.endContainer) ? range.endOffset : tn.nodeValue.length;
-      if (start >= end) return;
-
-      // Split node so targetTxt is strictly [start, end)
-      let targetTxt = tn;
-      if (end < targetTxt.nodeValue.length) targetTxt.splitText(end);
-      if (start > 0) targetTxt = targetTxt.splitText(start);
-
-      // Check if targetTxt is currently wrapped inside an .hl-* span
-      const parent = targetTxt.parentNode;
-      if (parent && parent.nodeType === 1 && parent.tagName === 'SPAN' && /^hl-(green|yellow|red)$/.test(parent.className)) {
-        // Split parent span around targetTxt so sibling pieces keep their original color!
-        const beforeNodes = [];
-        const afterNodes = [];
-        let seen = false;
-        Array.from(parent.childNodes).forEach(ch => {
-          if (ch === targetTxt) seen = true;
-          else if (!seen) beforeNodes.push(ch);
-          else afterNodes.push(ch);
-        });
-        const gp = parent.parentNode;
-        if (beforeNodes.length) {
-          const bSpan = parent.cloneNode(false);
-          beforeNodes.forEach(x => bSpan.appendChild(x));
-          gp.insertBefore(bSpan, parent);
-        }
-        if (color) {
-          const midSpan = document.createElement('span');
-          midSpan.className = 'hl-' + color;
-          midSpan.appendChild(targetTxt);
-          gp.insertBefore(midSpan, parent);
-        } else {
-          gp.insertBefore(targetTxt, parent);
-        }
-        if (afterNodes.length) {
-          const aSpan = parent.cloneNode(false);
-          afterNodes.forEach(x => aSpan.appendChild(x));
-          gp.insertBefore(aSpan, parent);
-        }
-        gp.removeChild(parent);
-      } else if (color) {
-        const span = document.createElement('span');
-        span.className = 'hl-' + color;
-        targetTxt.parentNode.insertBefore(span, targetTxt);
-        span.appendChild(targetTxt);
-      }
-    });
-
-    // Normalize through clean serializer so HTML stays spotless!
-    const cleanParas = domToCellsRich(cellEditorArea);
-    cellEditorArea.innerHTML = renderRichCell(cleanParas) || '<div><br></div>';
-    savedRange = null;
-  }
-
-  document.querySelectorAll('.hl-btn').forEach(btn => {
-    btn.addEventListener('mousedown', (e) => { e.preventDefault(); saveEditorSelection(); });
-    btn.addEventListener('touchstart', () => { saveEditorSelection(); }, { passive: true });
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      applyHighlightToEditor(btn.dataset.hl);
-    });
-  });
 
   function commitEditedCell() {
     if (!editingCell) return false;
     const { rowNum, colIdx } = editingCell;
     const row = APP_DATA.rows[rowNum - 1];
-    const newParas = domToCellsRich(cellEditorArea);
+    const newParas = plainToCellsRich(cellEditorInput.value, colIdx);
     row.cells_rich[colIdx] = newParas;
-    const plain = newParas.map(runs => runs.map(r => r.text).join('')).join('\n').trim();
+    const plain = cellsRichToPlain(newParas);
 
     if (colIdx === 1) row.scene = plain.replace(/\s+/g, ' ');
     else if (colIdx === 2) row.cue = plain;
@@ -1718,14 +1581,12 @@ function getPageSrc(idx) { return 'data:image/webp;base64,' + PAGE_IMAGES[idx]; 
       localStorage.setItem(LS_PENDING, String(pendingEditsCount));
     } catch(_) {}
 
-    // Update table cell live without rebuilding everything
     const tr = rowTrMap.get(rowNum);
-    if (tr && tr.children[colIdx]) tr.children[colIdx].innerHTML = renderRichCell(newParas);
+    if (tr && tr.children[colIdx]) tr.children[colIdx].innerHTML = renderRichCell(newParas, colIdx);
     highlightDocxRow(rowNum, false);
     renderDrawerItems();
     updatePushUi();
 
-    // Update tooltip on corresponding badge
     const badgeTip = document.querySelector(`#badge-${rowNum} .badge-tip`);
     if (badgeTip) badgeTip.textContent = `Riga #${row.num} · ${row.scene}`;
 
