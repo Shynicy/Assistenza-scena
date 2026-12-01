@@ -1,7 +1,8 @@
-const CACHE_NAME = 'mamma-mia-scena-v4';
+const CACHE_NAME = 'mamma-mia-scena-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',
+  './piano_cambi_scena.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -59,20 +60,23 @@ self.addEventListener('message', async (event) => {
     for (const url of PAGE_ASSETS) {
       if (await cache.match(url)) done++;
     }
-    if (done < PAGE_ASSETS.length) {
-      cacheAllPages();
-    } else {
-      broadcastProgress(done, PAGE_ASSETS.length);
-    }
+    if (done < PAGE_ASSETS.length) cacheAllPages();
+    else broadcastProgress(done, PAGE_ASSETS.length);
   }
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
-  const isNavOrHtml = event.request.mode === 'navigate' || reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('.html') || reqUrl.pathname.endsWith('.webmanifest');
+  if (reqUrl.origin !== self.location.origin) return; // Never intercept GitHub API calls!
 
-  if (isNavOrHtml) {
+  const isDynamic = event.request.mode === 'navigate'
+    || reqUrl.pathname.endsWith('/')
+    || reqUrl.pathname.endsWith('.html')
+    || reqUrl.pathname.endsWith('.json')
+    || reqUrl.pathname.endsWith('.webmanifest');
+
+  if (isDynamic) {
     event.respondWith(
       fetch(event.request).then(resp => {
         if (resp && resp.ok) {
@@ -89,7 +93,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request, { ignoreSearch: true }).then(cached => {
       if (cached) return cached;
       return fetch(event.request).then(resp => {
-        if (resp && resp.ok && event.request.url.startsWith(self.location.origin)) {
+        if (resp && resp.ok) {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
         }

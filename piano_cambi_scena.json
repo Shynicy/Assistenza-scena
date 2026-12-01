@@ -1,0 +1,2336 @@
+{
+  "headers": [
+    "N°",
+    "Atto / Scena",
+    "CUE – Ultima battuta / momento esatto",
+    "Scenografie che ENTRANO",
+    "Oggetti di scena presenti",
+    "Scenografie che si SPOSTANO (da → a)",
+    "Scenografie che ESCONO",
+    "Cambio a buio / a vista · durata",
+    "Note"
+  ],
+  "rows": [
+    {
+      "num": 1,
+      "scene": "Sc. 1 – Prologo",
+      "cue": "Prima dell'apertura del sipario (preset)",
+      "entrano": "Kalokairi",
+      "oggetti": "Cassetta della posta; valigie (Lisa, Traianos); cesta di panni (Sophie); diario (Sophie)",
+      "spostano": "",
+      "escono": "",
+      "tipo": "PRESET",
+      "note": "Quando si apre il sipario, tirare leggermente verso l’esterno",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "1",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 1 ",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": "– Prologo",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Prima dell'apertura del sipario (preset)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Kalokairi",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Cassetta della posta; valigie (Lisa, Traianos); cesta di panni (Sophie); diario (Sophie)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "PRESET",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Quando si apre il sipario, tirare leggermente verso l’esterno",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 2,
+      "scene": "Sc. 2 – Money Money Money",
+      "cue": "Sophie: «…serviva un piccolo aiutino… dal portafoglio!» → Buio + effetto diario",
+      "entrano": "Taverna + telo iuta, \nbancone centrale",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO + MUS",
+      "note": "Base Money Money Money con 10-12 s di strumentale iniziale per coprire il cambio",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "2",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 2 ",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": "– Money Money Money",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sophie: «…serviva un piccolo aiutino… dal portafoglio!» → Buio + effetto diario",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Taverna + telo iuta, ",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "bancone centrale",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Base Money Money Money con 10-12 s di strumentale iniziale per coprire il cambio",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 3,
+      "scene": "Sc. 3 – Donna incontra Harry",
+      "cue": "Rosie G: «Che pesantezza… ma noi ti amiamo lo stesso Donna!» (abbraccio) → Buio + effetto diario",
+      "entrano": "",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "3",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 3",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Donna incontra Harry",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Rosie G: «Che pesantezza… ma noi ti amiamo lo stesso Donna!» (abbraccio) → Buio + effetto diario",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "num": 4,
+      "scene": "Sc. 4 – L'incontro con Bill",
+      "cue": "Harry G: «Sì, anche a me» (bacio) → Buio + stacchetto Waterloo",
+      "entrano": "Kalokairi",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "Taverna + telo iuta, \nbancone",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto Waterloo: primi 10-12 s della base",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "4",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 4",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – L'incontro con Bill",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Harry G: «Sì, anche a me» (bacio) → Buio + stacchetto Waterloo",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Kalokairi",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "text": " ",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Taverna + telo iuta, ",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "bancone",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto Waterloo: primi 10-12 s della base",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 5,
+      "scene": "Sc. 4 – Porto (interno scena)",
+      "cue": "Sophie: «…Lui mi ha chiesto se avevo bisogno di un passaggio e poi…»",
+      "entrano": "Telo di iuta",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "",
+      "tipo": "",
+      "note": "Effetto rumore traghetto",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "5",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 4",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Porto (interno scena)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sophie: «…Lui mi ha chiesto se avevo bisogno di un passaggio e poi…»",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Telo di iuta",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "text": " ",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Effetto rumore traghetto",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 6,
+      "scene": "Sc. 5 – L'ingresso di Sky",
+      "cue": "Donna G: «…assolutamente no… di solito…» → Buio + stacchetto diario",
+      "entrano": "",
+      "oggetti": "",
+      "spostano": "Resta il telo di iuta",
+      "escono": "",
+      "tipo": "BUIO",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "6",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 5 ",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": "– L'ingresso di Sky",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Donna G: «…assolutamente no… di solito…» → Buio + stacchetto diario",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Resta il telo di iuta",
+              "hl": "yellow",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "BUIO",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "num": 7,
+      "scene": "Sc. 6 – Le Dynamos a Kalokairi",
+      "cue": "Sophie: «…ogni cosa andrà al suo posto!» → Buio + stacchetto Money Money Money",
+      "entrano": "Kalokairi - Bar a dx e 2 sgabelli",
+      "oggetti": "Valigie; scarpe col tacco (Tanya)",
+      "spostano": "",
+      "escono": "telo iuta",
+      "tipo": "BUIO + MUS",
+      "note": "Taglio dello stacchetto da definire (0:52-1:05?)",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "7",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 6",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Le Dynamos a Kalokairi",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sophie: «…ogni cosa andrà al suo posto!» → Buio + stacchetto Money Money Money",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Kalokairi - Bar a dx e 2 sgabelli",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Valigie; scarpe col tacco (Tanya)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "telo iuta",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Taglio dello stacchetto da definire (0:52-1:05?)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 8,
+      "scene": "Sc. 7 – L'arrivo dei 3 padri",
+      "cue": "Sofia: «…più lento de una tartaruga col jet lag.» → effetto rumore traghetto",
+      "entrano": "",
+      "oggetti": "Valigie (una vuota per Traianos)",
+      "spostano": "",
+      "escono": "",
+      "tipo": "",
+      "note": "Nessun cambio: Kalokairi + bar",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "8",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 7",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – L'arrivo dei 3 padri",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sofia: «…più lento de una tartaruga col jet lag.» → effetto rumore traghetto",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Valigie (una vuota per Traianos)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Nessun cambio: Kalokairi + bar",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 9,
+      "scene": "Sc. 8 – Dancing Queen",
+      "cue": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
+      "entrano": "Sedia per Rosie",
+      "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
+      "spostano": "",
+      "escono": "valigie",
+      "tipo": "BUIO + MUS",
+      "note": "Nessun cambio: Kalokairi + bar. Stacchetto: primi 10 s della base",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "9",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 8",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Dancing Queen",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sedia per Rosie",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "valigie",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Nessun cambio: Kalokairi + bar. Stacchetto: primi 10 s della base",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 10,
+      "scene": "Sc. 9 – Donna incontra Sam",
+      "cue": "Donna A: «…Non mi manca… per niente» → luci sfumano + stacchetto Dancing Queen",
+      "entrano": "",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "Sedia Rosie",
+      "tipo": "MUS",
+      "note": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "10",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 9",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Donna incontra Sam",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Donna A: «…Non mi manca… per niente» → luci sfumano + stacchetto Dancing Queen",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Sedia Rosie",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 11,
+      "scene": "Sc. 9 – Osteria (interno scena)",
+      "cue": "Sam G: «Passione? è un reato penale contro gli ABBA!» → Luci off, occhio di bue su Sempronius in platea",
+      "entrano": "Taverna + telo iuta, \npedana laterale a dx \n(al posto del bar)",
+      "oggetti": "Chitarra; microfono gelato (Sempronius)",
+      "spostano": "Il bar si sposta al centro e si gira (bancone)",
+      "escono": "",
+      "tipo": "BUIO (durante Kisses of fire in platea)",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "11",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 9",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Osteria (interno scena)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sam G: «Passione? è un reato penale contro gli ABBA!» → Luci off, occhio di bue su Sempronius in platea",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Taverna + telo iuta, ",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "pedana laterale a dx ",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "(al posto del bar)",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Chitarra; microfono gelato (Sempronius)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Il bar si sposta al centro e si gira (bancone)",
+              "hl": "yellow",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "BUIO (durante Kisses of fire in platea)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "num": 12,
+      "scene": "Sc. 9 – Ritorno al presente (interno scena)",
+      "cue": "Donna G: «Mi accontento… per ora.» → stacchetto diario + luci off per 5 s",
+      "entrano": "",
+      "oggetti": "Portafoglio con foto (Sam)",
+      "spostano": "Un tavolino si sposta a dx (al posto della pedana)",
+      "escono": "Taverna + telo iuta, \npedana",
+      "tipo": "BUIO 5 s",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "12",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 9",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Ritorno al presente (interno scena)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Donna G: «Mi accontento… per ora.» → stacchetto diario + luci off per 5 s",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Portafoglio con foto (Sam)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Un tavolino si sposta a dx (al posto della pedana)",
+              "hl": "yellow",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Taverna + telo iuta, ",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "pedana",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO 5 s",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "num": 13,
+      "scene": "Sc. 10 – Mamma Mia",
+      "cue": "Fine Knowing me knowing you → luci sfumano fino al buio; si tiene la base per il cambio",
+      "entrano": "",
+      "oggetti": "Tavolino; bevanda (Tanya)",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO + MUS",
+      "note": "La base deve coprire almeno 2:50 min",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "13",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 10",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Mamma Mia",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Fine Knowing me knowing you → luci sfumano fino al buio; si tiene la base per il cambio",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Tavolino; bevanda (Tanya)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "La base deve coprire almeno 2:50 min",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 14,
+      "scene": "Sc. 11 – L'addio al celibato",
+      "cue": "Rosie G: «Un sacco di torta!» → Buio + stacchetto Mamma mia",
+      "entrano": "Kalokairi",
+      "oggetti": "",
+      "spostano": "Bancone a destra e si gira (bar) + 2 sgabelli ?\nSOLO APPOGGIO ?",
+      "escono": "Tutto",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto: da 1:08 a 1:25 della base",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "14",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 11",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – L'addio al celibato",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Rosie G: «Un sacco di torta!» → Buio + stacchetto Mamma mia",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Kalokairi",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Bancone a destra e si gira (bar)",
+              "hl": "yellow",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "text": " + 2 sgabelli ?",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "SOLO APPOGGIO ?",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Tutto",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto: da 1:08 a 1:25 della base",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 15,
+      "scene": "Sc. 12 – L'addio al nubilato",
+      "cue": "Fine Lay all your love on me («…Lay all your love on me») → Buio",
+      "entrano": "Pedana (centrale)",
+      "oggetti": "Microfono (Sempronius)",
+      "spostano": "",
+      "escono": "Bar",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto Mamma mia in apertura",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "15",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 12",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – L'addio al nubilato",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Fine Lay all your love on me («…Lay all your love on me») → Buio",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Pedana (centrale)",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "text": " ",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Microfono (Sempronius)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Bar",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto Mamma mia in apertura",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 16,
+      "scene": "Sc. 13 – Tempo di discussioni",
+      "cue": "Fine Voulez-vous (Sophie sviene) → luci off + stacchetto Super Trouper",
+      "entrano": "Bar e 2 sgabelli",
+      "oggetti": "Cornamusa; panchina",
+      "spostano": "",
+      "escono": "Pedana",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto: base da 0:00 a 0:20",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "16",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 13",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Tempo di discussioni",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Fine Voulez-vous (Sophie sviene) → luci off + stacchetto Super Trouper",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Bar e 2 sgabelli",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Cornamusa; panchina",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Pedana",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto: base da 0:00 a 0:20",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 17,
+      "scene": "Sc. 13 – Piazza (interno scena)",
+      "cue": "Sofia: «Sì. Classe energetica F. Dai, su… fuori!» → Buio",
+      "entrano": "",
+      "oggetti": "Cornamusa (lasciata sulla panchina a fine scena)",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "17",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 13",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Piazza (interno scena)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sofia: «Sì. Classe energetica F. Dai, su… fuori!» → Buio",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Cornamusa (lasciata sulla panchina a fine scena)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "num": 18,
+      "scene": "Sc. 14 – Padri al confronto",
+      "cue": "Traianos: «Ce vado… ce vado…» (escono) → luci off + stacchetto I have a dream",
+      "entrano": "",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO + MUS",
+      "note": "Nessun cambio: Kalokairi + bar con sgabelli. Stacchetto: base da inizio a 0:15",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "18",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 14",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Padri al confronto",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Traianos: «Ce vado… ce vado…» (escono) → luci off + stacchetto I have a dream",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Nessun cambio: Kalokairi + bar con sgabelli. Stacchetto: base da inizio a 0:15",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 19,
+      "scene": "Sc. 14 – Sam e Donna (interno scena)",
+      "cue": "Rosie A: «…ora… ora vado… vado…» → Buio",
+      "entrano": "",
+      "oggetti": "Cornamusa; cassa di bottiglie",
+      "spostano": "Bar dietro il sipario (come appoggio)",
+      "escono": "Sgabelli",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto da valutare",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "19",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 14",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Sam e Donna (interno scena)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Rosie A: «…ora… ora vado… vado…» → Buio",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Cornamusa; cassa di bottiglie",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Bar dietro il sipario (come appoggio)",
+              "hl": "yellow",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sgabelli",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto da valutare",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 20,
+      "scene": "Sc. 15 – Sophie confessa la verità a Sky",
+      "cue": "Tanya A: «Harry! Almeno questa è fatta.» → Buio + stacchetto SOS",
+      "entrano": "Sgabello (al centro)",
+      "oggetti": "Assegno; chitarra",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto: base da 1:00 a 1:16",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "20",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 15",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Sophie confessa la verità a Sky",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Tanya A: «Harry! Almeno questa è fatta.» → Buio + stacchetto SOS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sgabello (al centro)",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Assegno; chitarra",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto: base da 1:00 a 1:16",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 21,
+      "scene": "Sc. 15 – Our last summer",
+      "cue": "Fine Our last summer",
+      "entrano": "",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "Sgabello (al centro)",
+      "tipo": "",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "21",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 15",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – ",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "Our last summer ",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Fine Our last summer",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Sgabello (al centro)",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "num": 22,
+      "scene": "Sc. 15 – Slipping through my fingers (interno scena)",
+      "cue": "Donna A: «Siediti lì.» (inizia a sistemarle i capelli)",
+      "entrano": "",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "",
+      "tipo": "",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "22",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 15",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Slipping through my fingers (interno scena)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Donna A: «Siediti lì.» (inizia a sistemarle i capelli)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "num": 23,
+      "scene": "Sc. 16 – Tanya e Pepper",
+      "cue": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
+      "entrano": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto: primi 20 s della base",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "23",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 16",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Tanya e Pepper",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli ",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto: primi 20 s della base",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 24,
+      "scene": "Sc. 17 – The winner takes it all",
+      "cue": "Tanya A: «…Il matrimonio! Devo andare a cambiarmi!» → Buio + stacchetto Does your mother know",
+      "entrano": "Kalokairi",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "Bar e sgabelli",
+      "tipo": "BUIO + MUS",
+      "note": "Stacchetto: base da 0:08 a 0:20",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "24",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 17",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – The winner takes it all",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Tanya A: «…Il matrimonio! Devo andare a cambiarmi!» → Buio + stacchetto Does your mother know",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Kalokairi",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Bar e sgabelli",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Stacchetto: base da 0:08 a 0:20",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 25,
+      "scene": "Sc. 18 – Il matrimonio",
+      "cue": "Fine The winner takes it all → Buio + marcia nuziale",
+      "entrano": "Pedana (centrale)",
+      "oggetti": "Torta",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO + MUS",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "25",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 18 ",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": "– Il matrimonio",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Fine The winner takes it all → Buio + marcia nuziale",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Pedana (centrale)",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Torta",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO + MUS",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        []
+      ]
+    },
+    {
+      "num": 26,
+      "scene": "Sc. 19 – Finale",
+      "cue": "Donna A: «Lo voglio!» (bacio) → luci 100% + stacchetto Lay all your love on me",
+      "entrano": "",
+      "oggetti": "",
+      "spostano": "",
+      "escono": "",
+      "tipo": "",
+      "note": "Stacchetto: base da 1:48 a 2:05 (da confermare)",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "26",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 19",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Finale",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Donna A: «Lo voglio!» (bacio) → luci 100% + stacchetto Lay all your love on me",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "Stacchetto: base da 1:48 a 2:05 (da confermare)",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "num": 27,
+      "scene": "Sc. 20 – Saluti",
+      "cue": "Fine Mamma mia (coro) → Buio",
+      "entrano": "",
+      "oggetti": "Gelati (microfoni) e archetti",
+      "spostano": "",
+      "escono": "",
+      "tipo": "BUIO",
+      "note": "",
+      "cells_rich": [
+        [
+          [
+            {
+              "text": "27",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Sc. 20",
+              "hl": null,
+              "bold": true,
+              "italic": false
+            },
+            {
+              "text": " – Saluti",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "text": "Fine Mamma mia (coro) → Buio",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [
+          [
+            {
+              "text": "Gelati (microfoni) e archetti",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        [],
+        [],
+        [
+          [
+            {
+              "text": "BUIO",
+              "hl": null,
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
+        []
+      ]
+    }
+  ]
+}
