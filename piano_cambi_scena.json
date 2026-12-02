@@ -1797,7 +1797,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Sgabello (al centro)",
+      "escono": "Secchio vernice + pennello (al centro)",
       "tipo": "",
       "note": "",
       "cells_rich": [
@@ -1851,7 +1851,7 @@
         [
           [
             {
-              "text": "Sgabello (al centro)",
+              "text": "Secchio vernice + pennello (al centro)",
               "hl": "red",
               "bold": false,
               "italic": false
