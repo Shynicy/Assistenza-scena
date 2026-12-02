@@ -1697,7 +1697,7 @@
       "entrano": "Secchio vernice + pennello (al centro)",
       "oggetti": "Assegno; chitarra",
       "spostano": "",
-      "escono": "",
+      "escono": "Secchio vernice + pennello (al centro) [fine S.O.S]",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: base da 1:00 a 1:16",
       "cells_rich": [
@@ -1758,7 +1758,16 @@
           ]
         ],
         [],
-        [],
+        [
+          [
+            {
+              "text": "Secchio vernice + pennello (al centro) [fine S.O.S]",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [
           [
             {
@@ -1788,7 +1797,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Secchio vernice + pennello (al centro)",
+      "escono": "",
       "tipo": "",
       "note": "",
       "cells_rich": [
@@ -1839,16 +1848,7 @@
         [],
         [],
         [],
-        [
-          [
-            {
-              "text": "Secchio vernice + pennello (al centro)",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [],
         []
       ]
@@ -1912,7 +1912,7 @@
       "num": 23,
       "scene": "Sc. 16 – Tanya e Pepper",
       "cue": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
-      "entrano": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli",
+      "entrano": "Bar (più inclinato, quasi fuori dal palco) e 2 sgabelli",
       "oggetti": "",
       "spostano": "",
       "escono": "",
@@ -1958,7 +1958,7 @@
         [
           [
             {
-              "text": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli ",
+              "text": "Bar (più inclinato, quasi fuori dal palco) e 2 sgabelli",
               "hl": "green",
               "bold": false,
               "italic": false
