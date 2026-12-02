@@ -1912,7 +1912,7 @@
       "num": 23,
       "scene": "Sc. 16 – Tanya e Pepper",
       "cue": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
-      "entrano": "Bar e 2 sgabelli",
+      "entrano": "Bar (2 bicchieri) e 2 sgabelli",
       "oggetti": "",
       "spostano": "",
       "escono": "",
@@ -1958,7 +1958,7 @@
         [
           [
             {
-              "text": "Bar e 2 sgabelli",
+              "text": "Bar (2 bicchieri) e 2 sgabelli",
               "hl": "green",
               "bold": false,
               "italic": false
