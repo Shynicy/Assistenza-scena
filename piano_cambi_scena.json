@@ -1606,7 +1606,7 @@
       "entrano": "",
       "oggetti": "Cornamusa; cassa di bottiglie",
       "spostano": "Bar dietro il sipario (come appoggio)",
-      "escono": "Sgabelli",
+      "escono": "",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto da valutare",
       "cells_rich": [
@@ -1667,16 +1667,7 @@
             }
           ]
         ],
-        [
-          [
-            {
-              "text": "Sgabelli",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [
           [
             {
