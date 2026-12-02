@@ -690,7 +690,7 @@
       "num": 9,
       "scene": "Sc. 8 – Dancing Queen",
       "cue": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
-      "entrano": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
+      "entrano": "Chitarra (dietro bar) e fazzoletti (su bancone)",
       "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
       "spostano": "",
       "escono": "valigie",
@@ -736,7 +736,7 @@
         [
           [
             {
-              "text": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
+              "text": "Chitarra (dietro bar) e fazzoletti (su bancone)",
               "hl": "green",
               "bold": false,
               "italic": false
@@ -793,7 +793,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Treppiedi",
+      "escono": "",
       "tipo": "MUS",
       "note": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
       "cells_rich": [
@@ -836,16 +836,7 @@
         [],
         [],
         [],
-        [
-          [
-            {
-              "text": "Treppiedi",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [
           [
             {
@@ -1162,7 +1153,7 @@
       "cue": "Rosie G: «Un sacco di torta!» → Buio + stacchetto Mamma mia",
       "entrano": "Kalokairi",
       "oggetti": "",
-      "spostano": "Bancone a destra e si gira (bar)",
+      "spostano": "Bancone a destra e si gira (bar) + 2 sgabelli",
       "escono": "Tutto",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: da 1:08 a 1:25 della base",
@@ -1217,7 +1208,7 @@
         [
           [
             {
-              "text": "Bancone a destra e si gira (bar) ",
+              "text": "Bancone a destra e si gira (bar) + 2 sgabelli ",
               "hl": "yellow",
               "bold": false,
               "italic": false
@@ -1712,7 +1703,7 @@
       "num": 20,
       "scene": "Sc. 15 – Sophie confessa la verità a Sky",
       "cue": "Tanya A: «Harry! Almeno questa è fatta.» → Buio + stacchetto SOS",
-      "entrano": "Sgabello (al centro)",
+      "entrano": "Secchio vernice + pennello (al centro)",
       "oggetti": "Assegno; chitarra",
       "spostano": "",
       "escono": "",
@@ -1758,7 +1749,7 @@
         [
           [
             {
-              "text": "Sgabello (al centro)",
+              "text": "Secchio vernice + pennello (al centro)",
               "hl": "green",
               "bold": false,
               "italic": false
