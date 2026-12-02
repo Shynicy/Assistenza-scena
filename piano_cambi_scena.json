@@ -690,7 +690,7 @@
       "num": 9,
       "scene": "Sc. 8 – Dancing Queen",
       "cue": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
-      "entrano": "Chitarra (dietro bar) e fazzoletti + trapano (su bancone)",
+      "entrano": "Chitarra + trepiedi (dietro bar) e fazzoletti (su bancone)",
       "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
       "spostano": "",
       "escono": "valigie",
@@ -736,7 +736,7 @@
         [
           [
             {
-              "text": "Chitarra (dietro bar) e fazzoletti + trapano (su bancone)",
+              "text": "Chitarra + trepiedi (dietro bar) e fazzoletti (su bancone)",
               "hl": "green",
               "bold": false,
               "italic": false
@@ -793,7 +793,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "",
+      "escono": "Treppiedi",
       "tipo": "MUS",
       "note": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
       "cells_rich": [
@@ -836,7 +836,16 @@
         [],
         [],
         [],
-        [],
+        [
+          [
+            {
+              "text": "Treppiedi",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [
           [
             {
@@ -1703,7 +1712,7 @@
       "num": 20,
       "scene": "Sc. 15 – Sophie confessa la verità a Sky",
       "cue": "Tanya A: «Harry! Almeno questa è fatta.» → Buio + stacchetto SOS",
-      "entrano": "1 sgabello",
+      "entrano": "Sgabello (al centro)",
       "oggetti": "Assegno; chitarra",
       "spostano": "",
       "escono": "",
@@ -1749,7 +1758,7 @@
         [
           [
             {
-              "text": "1 sgabello",
+              "text": "Sgabello (al centro)",
               "hl": "green",
               "bold": false,
               "italic": false
@@ -1797,7 +1806,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "",
+      "escono": "Sgabello (al centro)",
       "tipo": "",
       "note": "",
       "cells_rich": [
@@ -1848,7 +1857,16 @@
         [],
         [],
         [],
-        [],
+        [
+          [
+            {
+              "text": "Sgabello (al centro)",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [],
         []
       ]
@@ -1912,7 +1930,7 @@
       "num": 23,
       "scene": "Sc. 16 – Tanya e Pepper",
       "cue": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
-      "entrano": "Bar (2 bicchieri) e 2 sgabelli",
+      "entrano": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli",
       "oggetti": "",
       "spostano": "",
       "escono": "",
@@ -1958,7 +1976,7 @@
         [
           [
             {
-              "text": "Bar (2 bicchieri) e 2 sgabelli",
+              "text": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli ",
               "hl": "green",
               "bold": false,
               "italic": false
