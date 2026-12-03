@@ -793,7 +793,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "",
+      "escono": "Chitarra + treppiedi",
       "tipo": "MUS",
       "note": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
       "cells_rich": [
@@ -836,7 +836,16 @@
         [],
         [],
         [],
-        [],
+        [
+          [
+            {
+              "text": "Chitarra + treppiedi",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [
           [
             {
