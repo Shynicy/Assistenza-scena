@@ -690,7 +690,7 @@
       "num": 9,
       "scene": "Sc. 8 – Dancing Queen",
       "cue": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
-      "entrano": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
+      "entrano": "Chitarra (dietro bar) e fazzoletti + trapano (su bancone)",
       "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
       "spostano": "",
       "escono": "valigie",
@@ -736,7 +736,7 @@
         [
           [
             {
-              "text": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
+              "text": "Chitarra (dietro bar) e fazzoletti + trapano (su bancone)",
               "hl": "green",
               "bold": false,
               "italic": false
@@ -793,7 +793,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Chitarra + treppiedi e fazzoletti",
+      "escono": "",
       "tipo": "MUS",
       "note": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
       "cells_rich": [
@@ -836,16 +836,7 @@
         [],
         [],
         [],
-        [
-          [
-            {
-              "text": "Chitarra + treppiedi e fazzoletti",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [
           [
             {
@@ -1615,7 +1606,7 @@
       "entrano": "",
       "oggetti": "Cornamusa; cassa di bottiglie",
       "spostano": "Bar dietro il sipario (come appoggio)",
-      "escono": "",
+      "escono": "Sgabelli",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto da valutare",
       "cells_rich": [
@@ -1676,7 +1667,16 @@
             }
           ]
         ],
-        [],
+        [
+          [
+            {
+              "text": "Sgabelli",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [
           [
             {
@@ -1703,10 +1703,10 @@
       "num": 20,
       "scene": "Sc. 15 – Sophie confessa la verità a Sky",
       "cue": "Tanya A: «Harry! Almeno questa è fatta.» → Buio + stacchetto SOS",
-      "entrano": "Secchio vernice + pennello (al centro)",
+      "entrano": "Sgabello (al centro)",
       "oggetti": "Assegno; chitarra",
       "spostano": "",
-      "escono": "Secchio vernice + pennello (al centro) [fine S.O.S]",
+      "escono": "",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: base da 1:00 a 1:16",
       "cells_rich": [
@@ -1749,7 +1749,7 @@
         [
           [
             {
-              "text": "Secchio vernice + pennello (al centro)",
+              "text": "Sgabello (al centro)",
               "hl": "green",
               "bold": false,
               "italic": false
@@ -1767,16 +1767,7 @@
           ]
         ],
         [],
-        [
-          [
-            {
-              "text": "Secchio vernice + pennello (al centro) [fine S.O.S]",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [
           [
             {
@@ -1806,7 +1797,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "",
+      "escono": "Sgabello (al centro)",
       "tipo": "",
       "note": "",
       "cells_rich": [
@@ -1857,7 +1848,16 @@
         [],
         [],
         [],
-        [],
+        [
+          [
+            {
+              "text": "Sgabello (al centro)",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [],
         []
       ]
@@ -1921,7 +1921,7 @@
       "num": 23,
       "scene": "Sc. 16 – Tanya e Pepper",
       "cue": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
-      "entrano": "Bar (più inclinato) e 2 sgabelli",
+      "entrano": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli",
       "oggetti": "",
       "spostano": "",
       "escono": "",
@@ -1967,7 +1967,7 @@
         [
           [
             {
-              "text": "Bar (più inclinato) e 2 sgabelli",
+              "text": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli ",
               "hl": "green",
               "bold": false,
               "italic": false
