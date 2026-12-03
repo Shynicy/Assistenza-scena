@@ -446,7 +446,7 @@
       "cue": "Donna G: «…assolutamente no… di solito…» → Buio + stacchetto diario",
       "entrano": "",
       "oggetti": "",
-      "spostano": "Resta il telo di iuta",
+      "spostano": "",
       "escono": "",
       "tipo": "BUIO",
       "note": "",
@@ -489,16 +489,7 @@
         ],
         [],
         [],
-        [
-          [
-            {
-              "text": "Resta il telo di iuta",
-              "hl": "yellow",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [],
         [
           [
