@@ -946,7 +946,7 @@
           [
             {
               "text": "Il bar si sposta al centro e si gira (bancone) ",
-              "hl": "yellow",
+              "hl": null,
               "bold": false,
               "italic": false
             }
