@@ -681,7 +681,7 @@
       "num": 9,
       "scene": "Sc. 8 – Dancing Queen",
       "cue": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
-      "entrano": "Chitarra + treppiedi (dietro bar) e fazzoletti + trapano (su bancone)",
+      "entrano": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
       "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
       "spostano": "",
       "escono": "valigie",
@@ -727,7 +727,7 @@
         [
           [
             {
-              "text": "Chitarra + treppiedi (dietro bar) e fazzoletti + trapano (su bancone)",
+              "text": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
               "hl": "green",
               "bold": false,
               "italic": false
@@ -1603,10 +1603,10 @@
       "num": 19,
       "scene": "Sc. 14 – Sam e Donna (interno scena)",
       "cue": "Rosie A: «…ora… ora vado… vado…» → Buio",
-      "entrano": "",
+      "entrano": "Vernice (su bancone)",
       "oggetti": "Cornamusa; cassa di bottiglie",
-      "spostano": "Bar dietro il sipario (come appoggio)",
-      "escono": "Sgabelli",
+      "spostano": "",
+      "escono": "",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto da valutare",
       "cells_rich": [
@@ -1646,7 +1646,16 @@
             }
           ]
         ],
-        [],
+        [
+          [
+            {
+              "text": "Vernice (su bancone)",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [
           [
             {
@@ -1657,26 +1666,8 @@
             }
           ]
         ],
-        [
-          [
-            {
-              "text": "Bar dietro il sipario (come appoggio)",
-              "hl": "yellow",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "text": "Sgabelli",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
+        [],
         [
           [
             {
@@ -1703,10 +1694,10 @@
       "num": 20,
       "scene": "Sc. 15 – Sophie confessa la verità a Sky",
       "cue": "Tanya A: «Harry! Almeno questa è fatta.» → Buio + stacchetto SOS",
-      "entrano": "Sgabello (al centro)",
+      "entrano": "",
       "oggetti": "Assegno; chitarra",
       "spostano": "",
-      "escono": "",
+      "escono": "Vernice (su bancone)",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: base da 1:00 a 1:16",
       "cells_rich": [
@@ -1746,16 +1737,7 @@
             }
           ]
         ],
-        [
-          [
-            {
-              "text": "Sgabello (al centro)",
-              "hl": "green",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [
           [
             {
@@ -1767,7 +1749,16 @@
           ]
         ],
         [],
-        [],
+        [
+          [
+            {
+              "text": "Vernice (su bancone)",
+              "hl": "red",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [
           [
             {
@@ -1797,7 +1788,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Sgabello (al centro)",
+      "escono": "",
       "tipo": "",
       "note": "",
       "cells_rich": [
@@ -1848,16 +1839,7 @@
         [],
         [],
         [],
-        [
-          [
-            {
-              "text": "Sgabello (al centro)",
-              "hl": "red",
-              "bold": false,
-              "italic": false
-            }
-          ]
-        ],
+        [],
         [],
         []
       ]
@@ -1921,10 +1903,10 @@
       "num": 23,
       "scene": "Sc. 16 – Tanya e Pepper",
       "cue": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
-      "entrano": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli",
+      "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "",
+      "escono": "Cassetta sotto al bar",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: primi 20 s della base",
       "cells_rich": [
@@ -1964,19 +1946,19 @@
             }
           ]
         ],
+        [],
+        [],
+        [],
         [
           [
             {
-              "text": "Bar (verticale, quasi fuori dal palco) e 2 sgabelli ",
-              "hl": "green",
+              "text": "Cassetta sotto al bar ",
+              "hl": "red",
               "bold": false,
               "italic": false
             }
           ]
         ],
-        [],
-        [],
-        [],
         [
           [
             {
