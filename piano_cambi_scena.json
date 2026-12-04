@@ -681,7 +681,7 @@
       "num": 9,
       "scene": "Sc. 8 – Dancing Queen",
       "cue": "Donna A: «Oh! Magnifico!» (esce) → Buio + stacchetto I have a dream",
-      "entrano": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
+      "entrano": "Chitarra + treppiedi (dietro bar) \nfazzoletti + trapano (su bancone)",
       "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
       "spostano": "",
       "escono": "Valigie",
@@ -727,7 +727,15 @@
         [
           [
             {
-              "text": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
+              "text": "Chitarra + treppiedi (dietro bar) ",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ],
+          [
+            {
+              "text": "fazzoletti + trapano (su bancone)",
               "hl": "green",
               "bold": false,
               "italic": false
