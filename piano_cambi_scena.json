@@ -1028,7 +1028,7 @@
           [
             {
               "text": "Un tavolino si sposta a dx (al posto della pedana)",
-              "hl": "yellow",
+              "hl": null,
               "bold": false,
               "italic": false
             }
