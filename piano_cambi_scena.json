@@ -511,7 +511,7 @@
       "entrano": "Bar + 2 sgabelli",
       "oggetti": "Valigie; scarpe col tacco (Tanya)",
       "spostano": "",
-      "escono": "telo iuta",
+      "escono": "Telo iuta",
       "tipo": "BUIO + MUS",
       "note": "Taglio dello stacchetto da definire (0:52-1:05?)",
       "cells_rich": [
@@ -575,7 +575,7 @@
         [
           [
             {
-              "text": "telo iuta",
+              "text": "Telo iuta",
               "hl": "red",
               "bold": false,
               "italic": false
