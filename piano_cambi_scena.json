@@ -1227,7 +1227,7 @@
           [
             {
               "text": "Tutto",
-              "hl": "red",
+              "hl": null,
               "bold": false,
               "italic": false
             }
