@@ -684,7 +684,7 @@
       "entrano": "Chitarra + treppiedi (dietro bar) e fazzoletti (su bancone)",
       "oggetti": "Bagaglio di Tanya; perizoma; crema; champagne e bicchieri; cuscino; boa/pitone",
       "spostano": "",
-      "escono": "valigie",
+      "escono": "Valigie",
       "tipo": "BUIO + MUS",
       "note": "Nessun cambio: Kalokairi + bar. Stacchetto: primi 10 s della base",
       "cells_rich": [
@@ -748,7 +748,7 @@
         [
           [
             {
-              "text": "valigie",
+              "text": "Valigie",
               "hl": "red",
               "bold": false,
               "italic": false
