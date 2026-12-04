@@ -784,7 +784,7 @@
       "entrano": "",
       "oggetti": "",
       "spostano": "",
-      "escono": "Treppiedi",
+      "escono": "treppiedi",
       "tipo": "MUS",
       "note": "Nessun cambio all'inizio: Kalokairi + bar. Stacchetto da 2:09 a fine base",
       "cells_rich": [
@@ -830,7 +830,7 @@
         [
           [
             {
-              "text": "Treppiedi",
+              "text": "treppiedi",
               "hl": "red",
               "bold": false,
               "italic": false
