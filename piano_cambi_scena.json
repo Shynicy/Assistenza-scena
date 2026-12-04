@@ -1697,7 +1697,7 @@
       "entrano": "",
       "oggetti": "Assegno; chitarra",
       "spostano": "",
-      "escono": "Vernice (su bancone)",
+      "escono": "Secchio vernice (su bancone)",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: base da 1:00 a 1:16",
       "cells_rich": [
@@ -1752,8 +1752,14 @@
         [
           [
             {
-              "text": "Vernice (su bancone)",
+              "text": "Secchio v",
               "hl": "red",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "text": "ernice (su bancone)",
+              "hl": null,
               "bold": false,
               "italic": false
             }
