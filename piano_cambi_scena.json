@@ -508,7 +508,7 @@
       "num": 7,
       "scene": "Sc. 6 – Le Dynamos a Kalokairi",
       "cue": "Sophie: «…ogni cosa andrà al suo posto!» → Buio + stacchetto Money Money Money",
-      "entrano": "Bar + 2 sgabelli",
+      "entrano": "Bar (più indietro)+ 2 sgabelli",
       "oggetti": "Valigie; scarpe col tacco (Tanya)",
       "spostano": "",
       "escono": "Telo iuta",
@@ -554,7 +554,7 @@
         [
           [
             {
-              "text": "Bar + 2 sgabelli",
+              "text": "Bar (più indietro)+ 2 sgabelli",
               "hl": "green",
               "bold": false,
               "italic": false
