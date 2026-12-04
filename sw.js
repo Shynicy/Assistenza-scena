@@ -1,8 +1,7 @@
-const CACHE_NAME = 'mamma-mia-scena-v7';
+const CACHE_NAME = 'mamma-mia-scena-v8';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './piano_cambi_scena.json',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -69,11 +68,11 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return; // Never intercept GitHub API calls!
+  if (reqUrl.pathname.endsWith('piano_cambi_scena.json')) return; // Never serve stale SW-cached JSON (localStorage holds live offline copy!)
 
   const isDynamic = event.request.mode === 'navigate'
     || reqUrl.pathname.endsWith('/')
     || reqUrl.pathname.endsWith('.html')
-    || reqUrl.pathname.endsWith('.json')
     || reqUrl.pathname.endsWith('.webmanifest');
 
   if (isDynamic) {
