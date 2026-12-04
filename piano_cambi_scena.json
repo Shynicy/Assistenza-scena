@@ -1752,14 +1752,8 @@
         [
           [
             {
-              "text": "Secchio v",
+              "text": "Secchio vernice (su bancone)",
               "hl": "red",
-              "bold": false,
-              "italic": false
-            },
-            {
-              "text": "ernice (su bancone)",
-              "hl": null,
               "bold": false,
               "italic": false
             }
