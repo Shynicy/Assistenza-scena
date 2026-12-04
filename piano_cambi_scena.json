@@ -1209,7 +1209,7 @@
           [
             {
               "text": "Bar si sposta a dx + 2 sgabelli ",
-              "hl": null,
+              "hl": "yellow",
               "bold": false,
               "italic": false
             }
