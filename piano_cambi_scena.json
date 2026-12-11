@@ -1911,7 +1911,7 @@
       "num": 23,
       "scene": "Sc. 16 – Tanya e Pepper",
       "cue": "Sophie: «Sì. Tu.» (abbraccio) → Buio + stacchetto Slipping through my fingers",
-      "entrano": "",
+      "entrano": "Bar torna normale",
       "oggetti": "",
       "spostano": "",
       "escono": "Cassetta sotto al bar",
@@ -1954,7 +1954,16 @@
             }
           ]
         ],
-        [],
+        [
+          [
+            {
+              "text": "Bar torna normale",
+              "hl": "green",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [],
         [],
         [
