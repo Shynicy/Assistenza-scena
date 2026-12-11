@@ -2717,6 +2717,77 @@ function getPageSrc(idx) { return './' + PAGE_FILES[idx]; }
   const searchCountDesktop = document.getElementById('searchCount');
   const searchCountMobile = document.getElementById('mobSearchCount');
 
+  function normalizeSearchChar(ch) {
+    if (ch === '\u2018' || ch === '\u2019' || ch === '\u201a' || ch === '\u02bc' || ch === '`') return "'";
+    if (ch === '\u201c' || ch === '\u201d' || ch === '\u201e' || ch === '\u00ab' || ch === '\u00bb') return '"';
+    if (ch === '\u2013' || ch === '\u2014' || ch === '\u2212') return '-';
+    if (ch === '\u2026') return '...';
+    if (/\s/.test(ch)) return ' ';
+    return ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function normalizeSearchQuery(q) {
+    let out = '';
+    let prevSpace = true;
+    for (let i = 0; i < q.length; i++) {
+      const norm = normalizeSearchChar(q[i]);
+      for (let j = 0; j < norm.length; j++) {
+        const c = norm[j];
+        if (c === ' ') {
+          if (!prevSpace) { out += ' '; prevSpace = true; }
+        } else {
+          out += c;
+          prevSpace = false;
+        }
+      }
+    }
+    return prevSpace && out.length ? out.slice(0, -1) : out;
+  }
+
+  // Unified cross-line search index: joins all script lines with spaces and maps each
+  // normalized character back to its original [lineIdx, charIdx] in APP_DATA.searchLines.
+  const searchIndex = (() => {
+    const lines = APP_DATA.searchLines || [];
+    const chars = [];
+    const mapLine = [];
+    const mapChar = [];
+    let prevSpace = true;
+
+    for (let li = 0; li < lines.length; li++) {
+      const text = lines[li][5] || '';
+      if (chars.length && !prevSpace) {
+        chars.push(' ');
+        mapLine.push(-1);
+        mapChar.push(-1);
+        prevSpace = true;
+      }
+      for (let ci = 0; ci < text.length; ci++) {
+        const norm = normalizeSearchChar(text[ci]);
+        for (let j = 0; j < norm.length; j++) {
+          const c = norm[j];
+          if (c === ' ') {
+            if (!prevSpace) {
+              chars.push(' ');
+              mapLine.push(li);
+              mapChar.push(ci);
+              prevSpace = true;
+            }
+          } else {
+            chars.push(c);
+            mapLine.push(li);
+            mapChar.push(ci);
+            prevSpace = false;
+          }
+        }
+      }
+    }
+    return {
+      text: chars.join(''),
+      mapLine: new Int32Array(mapLine),
+      mapChar: new Int32Array(mapChar)
+    };
+  })();
+
   function clearSearchHighlights() {
     hlLayerEls.forEach(layer => { if (layer.childElementCount) layer.innerHTML = ''; });
     searchMatches = []; searchIdx = -1;
@@ -2729,35 +2800,67 @@ function getPageSrc(idx) { return './' + PAGE_FILES[idx]; }
   function focusSearchMatch(idx) {
     if (!searchMatches.length) return;
     searchIdx = (idx + searchMatches.length) % searchMatches.length;
-    searchMatches.forEach((m, i) => m.el.classList.toggle('active', i === searchIdx));
+    searchMatches.forEach((m, i) => {
+      const active = (i === searchIdx);
+      m.els.forEach(el => el.classList.toggle('active', active));
+    });
     const cur = searchMatches[searchIdx];
     hydrateAround(cur.page);
+    if (cur.lastPage && cur.lastPage !== cur.page) hydrateAround(cur.lastPage);
     updateSearchCounts();
-    scrollElementInViewer(cur.el, false);
+    scrollElementInViewer(cur.els[0], false);
   }
   function runGlobalSearch(q) {
     clearSearchHighlights();
-    const term = q.trim().toLowerCase();
+    const term = normalizeSearchQuery(q);
     if (term.length < 2) return;
     const lines = APP_DATA.searchLines;
-    for (let i = 0; i < lines.length; i++) {
-      const [page, x0, y0, w, h, text] = lines[i];
-      const lower = text.toLowerCase();
-      let pos = lower.indexOf(term);
-      while (pos !== -1) {
-        const tLen = Math.max(1, text.length);
-        const subX0 = x0 + (pos / tLen) * w;
-        const subW = Math.max(3.2, (term.length / tLen) * w);
-        const box = document.createElement('div');
-        box.className = 'search-hl-box';
-        box.style.left = Math.max(0, subX0 - 0.5) + '%';
-        box.style.top = Math.max(0, y0 - 0.25) + '%';
-        box.style.width = Math.min(100 - subX0, subW + 1.0) + '%';
-        box.style.height = (h + 0.5) + '%';
-        hlLayerEls[page - 1].appendChild(box);
-        searchMatches.push({ page, el: box });
-        pos = lower.indexOf(term, pos + term.length);
+    const fullText = searchIndex.text;
+    const mapLine = searchIndex.mapLine;
+    const mapChar = searchIndex.mapChar;
+
+    let pos = fullText.indexOf(term);
+    while (pos !== -1) {
+      const endPos = pos + term.length;
+      const segs = [];
+      let curSeg = null;
+      for (let k = pos; k < endPos; k++) {
+        const li = mapLine[k];
+        if (li < 0) continue; // virtual space joining wrapped lines
+        const ci = mapChar[k];
+        if (!curSeg || curSeg.li !== li) {
+          curSeg = { li, startChar: ci, endChar: ci + 1 };
+          segs.push(curSeg);
+        } else {
+          if (ci < curSeg.startChar) curSeg.startChar = ci;
+          if (ci + 1 > curSeg.endChar) curSeg.endChar = ci + 1;
+        }
       }
+
+      if (segs.length) {
+        const els = [];
+        const firstPage = lines[segs[0].li][0];
+        const lastPage = lines[segs[segs.length - 1].li][0];
+        for (let s = 0; s < segs.length; s++) {
+          const { li, startChar, endChar } = segs[s];
+          const [page, x0, y0, w, h, text] = lines[li];
+          const tLen = Math.max(1, text.length);
+          const segLen = Math.max(1, endChar - startChar);
+          const subX0 = x0 + (startChar / tLen) * w;
+          const subW = Math.max(segLen >= 2 ? 3.2 : 1.8, (segLen / tLen) * w);
+          const leftPct = Math.max(0, subX0 - 0.5);
+          const box = document.createElement('div');
+          box.className = 'search-hl-box';
+          box.style.left = leftPct + '%';
+          box.style.top = Math.max(0, y0 - 0.25) + '%';
+          box.style.width = Math.min(100 - leftPct, subW + 1.0) + '%';
+          box.style.height = (h + 0.5) + '%';
+          hlLayerEls[page - 1].appendChild(box);
+          els.push(box);
+        }
+        searchMatches.push({ page: firstPage, lastPage, els });
+      }
+      pos = fullText.indexOf(term, endPos);
     }
     if (searchMatches.length) {
       let startIdx = searchMatches.findIndex(m => m.page >= currentPage);
