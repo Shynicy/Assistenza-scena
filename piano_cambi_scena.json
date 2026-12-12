@@ -1613,7 +1613,7 @@
       "cue": "Rosie A: «…ora… ora vado… vado…» → Buio",
       "entrano": "Bar verticale",
       "oggetti": "Cornamusa; cassa di bottiglie",
-      "spostano": "",
+      "spostano": "Bar si sposta in verticale",
       "escono": "",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto da valutare",
@@ -1674,7 +1674,16 @@
             }
           ]
         ],
-        [],
+        [
+          [
+            {
+              "text": "Bar si sposta in verticale",
+              "hl": "yellow",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        ],
         [],
         [
           [
