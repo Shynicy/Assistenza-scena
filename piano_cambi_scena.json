@@ -1161,7 +1161,7 @@
       "cue": "Rosie G: «Un sacco di torta!» → Buio + stacchetto Mamma mia",
       "entrano": "Kalokairi",
       "oggetti": "",
-      "spostano": "Bar si sposta a dx",
+      "spostano": "Bar si sposta a dx (più inclinato)",
       "escono": "Sgabelli",
       "tipo": "BUIO + MUS",
       "note": "Stacchetto: da 1:08 a 1:25 della base",
@@ -1216,7 +1216,7 @@
         [
           [
             {
-              "text": "Bar si sposta a dx",
+              "text": "Bar si sposta a dx (più inclinato)",
               "hl": "yellow",
               "bold": false,
               "italic": false
