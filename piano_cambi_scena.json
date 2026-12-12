@@ -1611,7 +1611,7 @@
       "num": 19,
       "scene": "Sc. 14 – Sam e Donna (interno scena)",
       "cue": "Rosie A: «…ora… ora vado… vado…» → Buio",
-      "entrano": "Secchio vernice (su bancone) + bar verticale",
+      "entrano": "Bar verticale",
       "oggetti": "Cornamusa; cassa di bottiglie",
       "spostano": "",
       "escono": "",
@@ -1657,7 +1657,7 @@
         [
           [
             {
-              "text": "Secchio vernice (su bancone) + bar verticale",
+              "text": "Bar verticale",
               "hl": "green",
               "bold": false,
               "italic": false
